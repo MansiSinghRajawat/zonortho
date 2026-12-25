@@ -94,7 +94,7 @@ export const FEATURE_CARDS = [
 
 export const FAQS = [
   {
-    q: 'Do I need a doctor’s prescription for an assessment?',
+    q: 'Do I need a doctors prescription for an assessment?',
     a: 'No prescription is needed to book an initial evaluation. If you already have reports, imaging, or physiotherapy notes, bring them along so our plan aligns seamlessly.',
   },
   {
