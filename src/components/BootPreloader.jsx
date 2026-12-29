@@ -123,7 +123,9 @@ export default function BootPreloader({ onComplete }) {
 
   return (
     <div
-      className={`boot-preloader ${phase === 'exiting' ? 'is-exiting' : ''}`}
+      className={`fixed inset-0 z-[200] overflow-hidden bg-[#020307] text-[#f4f6fb] [transition:opacity_0.55s_cubic-bezier(0.22,1,0.36,1),visibility_0.55s_ease] ${
+        phase === 'exiting' ? 'pointer-events-none invisible opacity-0' : 'visible opacity-100'
+      }`}
       role="status"
       aria-label="Loading Zonortho Healthcare"
     >
@@ -131,8 +133,8 @@ export default function BootPreloader({ onComplete }) {
       <Earth4KWebGL active={phase !== 'telemetry'} />
 
       {phase === 'telemetry' && (
-        <div className="telemetry-sheet telemetry-overlay">
-          <div className="telemetry-frame">
+        <div className="relative z-[2] flex h-full w-full items-stretch bg-[#020307] px-4 py-3 max-[780px]:p-2">
+          <div className="grid flex-1 grid-rows-[repeat(28,1fr)] overflow-hidden border border-white/[0.16]">
             {Array.from({ length: TOTAL_ROWS }, (_, i) => {
               const rowNum = i + 1
               const task = BOOT_TASKS.find((b) => b.row === rowNum)
@@ -151,17 +153,36 @@ export default function BootPreloader({ onComplete }) {
               }
 
               return (
-                <div key={rowNum} className="telemetry-row">
-                  <span className="row-idx">{rowNum}</span>
-                  <span className={`row-label ${task?.final ? 'is-final' : ''}`}>
+                <div
+                  key={rowNum}
+                  className="grid min-h-0 grid-cols-[38px_1fr_auto] items-center gap-3 border-b border-white/[0.065] pr-[14px] font-mono text-[12px] leading-none max-[780px]:grid-cols-[28px_1fr_auto] max-[780px]:gap-2 max-[780px]:pr-2 max-[780px]:text-[9px]"
+                >
+                  <span className="flex h-full items-center justify-end border-r border-white/[0.12] pr-2 text-[9.5px] text-white/[0.42]">
+                    {rowNum}
+                  </span>
+                  <span
+                    className={`overflow-hidden text-ellipsis whitespace-nowrap tracking-[0.06em] ${
+                      task?.final ? 'font-bold text-white' : 'text-white/[0.88]'
+                    }`}
+                  >
                     {visibleLabel}
                   </span>
-                  <span className="row-right">
-                    {pct !== null && <span className="row-pct">{pct}%</span>}
-                    {status === 'PENDING' && <span className="row-pending">PENDING</span>}
+                  <span className="inline-flex items-center gap-[18px] text-[10.5px] max-[780px]:gap-2 max-[780px]:text-[9px]">
+                    {pct !== null && (
+                      <span className="min-w-[34px] text-right text-white/[0.72]">{pct}%</span>
+                    )}
+                    {status === 'PENDING' && (
+                      <span className="min-w-[68px] text-right tracking-[0.08em] text-white/[0.42] max-[780px]:min-w-[52px]">
+                        PENDING
+                      </span>
+                    )}
                     {status === 'ACTIVE' && (
-                      <span className="row-active">
-                        ACTIVE <i aria-hidden="true" />
+                      <span className="inline-flex min-w-[68px] items-center justify-end gap-1.5 font-bold tracking-[0.08em] text-[#ff453a] max-[780px]:min-w-[52px]">
+                        ACTIVE{' '}
+                        <i
+                          className="inline-block h-[9px] w-[6px] bg-[#ff453a] [box-shadow:0_0_8px_rgba(255,69,58,0.8)]"
+                          aria-hidden="true"
+                        />
                       </span>
                     )}
                   </span>
@@ -173,62 +194,98 @@ export default function BootPreloader({ onComplete }) {
       )}
 
       {phase !== 'telemetry' && statementShown && (
-        <div className="earth-statement">{statementShown}</div>
+        <div className="pointer-events-none fixed inset-0 z-[4] grid place-items-center px-5 text-center font-mono text-[clamp(12px,1.5vw,18px)] tracking-[0.06em] text-[rgba(246,246,244,0.94)] [text-shadow:0_2px_18px_rgba(0,0,0,0.92)]">
+          {statementShown}
+        </div>
       )}
 
       {/* Precision monochrome center reticle & location lock callout (zero blue) */}
       {showReticle && activeStage && (
-        <div className={`zoom-reticle ${isNamli ? 'is-locked' : ''}`} aria-hidden="true">
-          <div className="reticle-ring outer" />
-          <div className="reticle-ring inner" />
-          <div className="reticle-cross h" />
-          <div className="reticle-cross v" />
-          <div className="reticle-dot" />
+        <div
+          className="pointer-events-none fixed top-1/2 left-1/2 z-[5] h-[190px] w-[190px] [transform:translate(-50%,-50%)]"
+          aria-hidden="true"
+        >
+          <div
+            className={`absolute inset-0 rounded-full border [animation:reticlePulse_2s_ease-out_infinite] [transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),border-color_0.3s_ease] ${
+              isNamli ? 'border-[rgba(255,69,58,0.85)]' : 'border-white/[0.42]'
+            }`}
+          />
+          <div
+            className={`absolute rounded-full border [animation:spinSlow_10s_linear_infinite] [transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),border-color_0.3s_ease] ${
+              isNamli
+                ? 'inset-[52px] border-solid border-white/[0.92]'
+                : 'inset-[38px] border-dashed border-white/[0.56]'
+            }`}
+          />
+          <div className="absolute top-1/2 -right-[26px] -left-[26px] h-px bg-white/[0.55] [transform:translateY(-50%)]" />
+          <div className="absolute -top-[26px] -bottom-[26px] left-1/2 w-px bg-white/[0.55] [transform:translateX(-50%)]" />
+          <div className="absolute top-1/2 left-1/2 h-[10px] w-[10px] rounded-full bg-[#ff453a] [box-shadow:0_0_0_4px_rgba(255,69,58,0.32),0_0_18px_rgba(255,69,58,0.85)] [transform:translate(-50%,-50%)]" />
 
-          <div className="reticle-callout">
-            <small>{activeStage.sub}</small>
-            <strong>{activeStage.title}</strong>
-            <span>{activeStage.coords}</span>
+          <div
+            className={`absolute top-[calc(100%+18px)] left-1/2 flex flex-col gap-0.5 whitespace-nowrap border bg-black/[0.62] px-4 py-[9px] text-center font-mono backdrop-blur-[8px] [transform:translateX(-50%)] ${
+              isNamli ? 'border-[rgba(255,69,58,0.75)]' : 'border-white/[0.28]'
+            }`}
+          >
+            <small className="text-[9px] tracking-[0.14em] text-white/[0.62]">
+              {activeStage.sub}
+            </small>
+            <strong className="text-[16px] tracking-[0.12em] text-white">
+              {activeStage.title}
+            </strong>
+            <span className="text-[9.5px] text-white/[0.72]">{activeStage.coords}</span>
           </div>
         </div>
       )}
 
       {/* Progressive breadcrumb HUD: EARTH › INDIA › MADHYA PRADESH › RATLAM › NAMLI */}
       {phase !== 'telemetry' && activeStage && (
-        <div className="earth-hud" aria-hidden="true">
-          <div className="earth-hud-top">
-            <div className="earth-breadcrumb">
+        <div
+          className="pointer-events-none fixed inset-0 z-[4] flex flex-col justify-between px-7 pt-[26px] pb-7 font-mono text-[10.5px] tracking-[0.08em] text-[rgba(240,240,238,0.78)]"
+          aria-hidden="true"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-1.5">
               {TRAIL_NAMES.map((name, idx) => (
                 <span
                   key={name}
-                  className={
+                  className={`inline-flex items-center gap-1.5 [transition:color_0.25s_ease] ${
                     idx === stageIndex
-                      ? 'crumb active'
+                      ? 'font-bold text-white'
                       : idx < stageIndex
-                        ? 'crumb done'
-                        : 'crumb'
-                  }
+                        ? 'text-white/[0.72]'
+                        : 'text-white/[0.34]'
+                  }`}
                 >
                   {name}
-                  {idx < TRAIL_NAMES.length - 1 && <i>›</i>}
+                  {idx < TRAIL_NAMES.length - 1 && (
+                    <i className="not-italic text-white/[0.32]">›</i>
+                  )}
                 </span>
               ))}
             </div>
 
-            <div className="earth-hud-right">
-              <small>TARGET LOCATION</small>
+            <div className="flex flex-col items-end gap-1">
+              <small className="text-[9.5px] text-[rgba(220,220,218,0.56)]">
+                TARGET LOCATION
+              </small>
               <span>{activeStage.coords}</span>
             </div>
           </div>
 
-          <div className="earth-hud-bottom">
+          <div className="flex items-center justify-between border-t border-white/[0.22] pt-[14px]">
             <span>ZONORTHO · NAMLI, RATLAM (M.P.), INDIA</span>
-            <strong>{isNamli ? 'LOCATION LOCKED: NAMLI' : `ZOOMING: ${activeStage.title}`}</strong>
+            <strong className="font-bold text-white">
+              {isNamli ? 'LOCATION LOCKED: NAMLI' : `ZOOMING: ${activeStage.title}`}
+            </strong>
           </div>
         </div>
       )}
 
-      <button type="button" className="boot-skip" onClick={finish}>
+      <button
+        type="button"
+        className="fixed right-[22px] bottom-5 z-[210] cursor-pointer rounded-full border border-white/[0.24] bg-[rgba(6,8,18,0.72)] px-[14px] py-[7px] font-mono text-[10.5px] uppercase tracking-[0.06em] text-white/[0.82] backdrop-blur-[8px] [transition:background_0.18s_ease,color_0.18s_ease,border-color_0.18s_ease] hover:border-white hover:bg-white hover:text-[#050714]"
+        onClick={finish}
+      >
         Skip Intro →
       </button>
     </div>

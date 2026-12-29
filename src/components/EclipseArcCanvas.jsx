@@ -86,8 +86,8 @@ export default function EclipseArcCanvas() {
   }, [])
 
   return (
-    <div ref={wrapRef} className="hero-stars-wrap" aria-hidden="true">
-      <canvas ref={canvasRef} className="hero-stars-canvas" />
+    <div ref={wrapRef} className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
+      <canvas ref={canvasRef} className="block h-full w-full" />
     </div>
   )
 }

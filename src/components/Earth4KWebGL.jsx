@@ -427,5 +427,5 @@ export default function Earth4KWebGL({ active = true }) {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="earth-webgl-canvas" aria-hidden="true" />
+  return <canvas ref={canvasRef} className="absolute inset-0 z-0 block h-full w-full" aria-hidden="true" />
 }
