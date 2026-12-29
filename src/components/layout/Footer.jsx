@@ -12,7 +12,7 @@ const COL_HEADING = 'mb-3.5 text-[12.5px] font-semibold tracking-[0.06em] text-w
 const COL_LINK =
   'inline-block text-[13.5px] leading-[1.6] text-[rgba(210,224,252,0.64)] transition-colors duration-150 hover:text-white'
 
-export default function Footer({ onHomeClick }) {
+export default function Footer({ onHomeClick, onAboutClick }) {
   return (
     <footer
       id="contact"
@@ -83,7 +83,7 @@ export default function Footer({ onHomeClick }) {
               aria-label="Zonortho Healthcare"
               onClick={(e) => {
                 e.preventDefault()
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                onHomeClick?.(e)
               }}
             >
               <img
@@ -137,7 +137,7 @@ export default function Footer({ onHomeClick }) {
             <h3 className={COL_HEADING}>Company</h3>
             <ul className="m-0 flex list-none flex-col gap-2 p-0">
               <li><a href="#home" onClick={onHomeClick} className={COL_LINK}>Home</a></li>
-              <li><a href="#about" className={COL_LINK}>About Us</a></li>
+              <li><a href="/about" onClick={onAboutClick} className={COL_LINK}>About Us</a></li>
               <li><a href="#services" className={COL_LINK}>All Services</a></li>
               <li>
                 <a

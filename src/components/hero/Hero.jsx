@@ -11,11 +11,11 @@ export default function Hero({ replayKey, onReplayLogo, onReplayIntro }) {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -top-[86vh] left-1/2 z-0 h-[130vmax] w-[130vmax] rounded-full border-2 border-[rgba(185,212,255,0.9)] bg-[radial-gradient(circle_at_50%_96%,rgba(22,68,255,0.48)_0%,rgba(6,12,46,0.88)_18%,rgba(3,4,12,0.98)_42%)] [animation:arcBreathe_7s_ease-in-out_infinite] [box-shadow:0_0_28px_rgba(78,130,255,0.95),0_0_90px_rgba(34,85,255,0.85),inset_0_0_60px_rgba(78,130,255,0.55)] [transform:translateX(-50%)] motion-reduce:animate-none"
+        className="pointer-events-none absolute -top-[86vh] left-1/2 z-0 h-[130vmax] w-[130vmax] animate-pulse rounded-full border-2 border-[rgba(185,212,255,0.9)] bg-[radial-gradient(circle_at_50%_96%,rgba(22,68,255,0.48)_0%,rgba(6,12,46,0.88)_18%,rgba(3,4,12,0.98)_42%)] [box-shadow:0_0_28px_rgba(78,130,255,0.95),0_0_90px_rgba(34,85,255,0.85),inset_0_0_60px_rgba(78,130,255,0.55)] [transform:translateX(-50%)] motion-reduce:animate-none"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-[6vh] right-[22vw] z-[1] h-[220px] w-[340px] rounded-full bg-[radial-gradient(ellipse_at_50%_50%,rgba(165,206,255,0.28)_0%,rgba(48,102,255,0.16)_42%,transparent_72%)] blur-[28px] [animation:innerFlare_6s_ease-in-out_infinite] [transform:rotate(-16deg)] max-[780px]:right-[12vw] max-[780px]:h-[190px] max-[780px]:w-[120px] motion-reduce:animate-none"
+        className="pointer-events-none absolute top-[6vh] right-[22vw] z-[1] h-[220px] w-[340px] animate-pulse rounded-full bg-[radial-gradient(ellipse_at_50%_50%,rgba(165,206,255,0.28)_0%,rgba(48,102,255,0.16)_42%,transparent_72%)] blur-[28px] [transform:rotate(-16deg)] max-[780px]:right-[12vw] max-[780px]:h-[190px] max-[780px]:w-[120px] motion-reduce:animate-none"
         aria-hidden="true"
       />
       <EclipseArcCanvas />
@@ -28,7 +28,7 @@ export default function Hero({ replayKey, onReplayLogo, onReplayIntro }) {
             className="h-px flex-1 bg-gradient-to-r from-transparent via-[rgba(140,185,255,0.38)] to-[rgba(220,234,255,0.82)]"
             aria-hidden="true"
           />
-          <span className="shrink-0 pl-[0.58em] font-wide text-[clamp(10.5px,1.45vw,19px)] font-normal uppercase leading-none tracking-[0.58em] text-white/95 [text-shadow:0_0_16px_rgba(108,160,255,0.72),0_0_34px_rgba(34,85,255,0.45)] max-[780px]:pl-[0.28em] max-[780px]:tracking-[0.28em]">
+          <span className="shrink-0 pl-[0.58em] text-[clamp(10.5px,1.45vw,19px)] font-normal uppercase leading-none tracking-[0.58em] text-white/95 [font-family:Michroma,sans-serif] [text-shadow:0_0_16px_rgba(108,160,255,0.72),0_0_34px_rgba(34,85,255,0.45)] max-[780px]:pl-[0.28em] max-[780px]:tracking-[0.28em]">
             HEALTHCARE
           </span>
           <span
@@ -50,7 +50,7 @@ export default function Hero({ replayKey, onReplayLogo, onReplayIntro }) {
           >
             Book Consultation
           </a>
-          <span className="text-[12px] tracking-[0.04em] text-[var(--subtle)]">
+          <span className="text-[12px] tracking-[0.04em] text-[rgba(190,204,245,0.5)]">
             From pain to relief · Clinic &amp; Home-Visit Care
           </span>
           <button

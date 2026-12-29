@@ -206,12 +206,12 @@ export default function BootPreloader({ onComplete }) {
           aria-hidden="true"
         >
           <div
-            className={`absolute inset-0 rounded-full border [animation:reticlePulse_2s_ease-out_infinite] [transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),border-color_0.3s_ease] ${
+            className={`absolute inset-0 animate-ping rounded-full border [transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),border-color_0.3s_ease] ${
               isNamli ? 'border-[rgba(255,69,58,0.85)]' : 'border-white/[0.42]'
             }`}
           />
           <div
-            className={`absolute rounded-full border [animation:spinSlow_10s_linear_infinite] [transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),border-color_0.3s_ease] ${
+            className={`absolute animate-spin rounded-full border [transition:transform_0.45s_cubic-bezier(0.22,1,0.36,1),border-color_0.3s_ease] ${
               isNamli
                 ? 'inset-[52px] border-solid border-white/[0.92]'
                 : 'inset-[38px] border-dashed border-white/[0.56]'
