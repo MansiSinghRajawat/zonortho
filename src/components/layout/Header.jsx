@@ -61,7 +61,7 @@ const SERVICE_ITEMS = [
 
 const PRIMARY_LINKS = [
   { label: 'Home', href: '#home', isHome: true },
-  { label: 'About Us', href: '#about' },
+  { label: 'About Us', href: '/about', isAbout: true },
   { label: 'Services', isDropdown: true },
   { label: 'Wholesale', href: '#wholesale' },
   { label: 'Blog', href: '#blog' },
@@ -153,7 +153,7 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
               e.preventDefault()
               setMenuOpen(false)
               setServicesOpen(false)
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              onNavClick?.(e, { isHome: true })
             }}
           >
             <img
@@ -507,7 +507,7 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
               onClick={(e) => {
                 e.preventDefault()
                 setMenuOpen(false)
-                window.scrollTo({ top: 0, behavior: 'smooth' })
+                onNavClick?.(e, { isHome: true })
               }}
             >
               <img

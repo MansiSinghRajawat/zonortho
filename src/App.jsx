@@ -3,12 +3,10 @@ import BootPreloader from './components/BootPreloader'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Hero from './components/hero/Hero'
+import AboutPage from './pages/AboutPage'
 import slide1Img from './assets/slide-1.jpg'
 import slide2Img from './assets/slide-2.jpg'
 import slide3Img from './assets/slide-3.jpg'
-import aboutMainImg from './assets/about-main.jpg'
-import aboutMissionImg from './assets/about-mission.jpg'
-import aboutVisionImg from './assets/about-vision.jpg'
 
 const SHELL = 'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
 
@@ -109,113 +107,6 @@ function ServiceBadgeIcon({ accent }) {
       <path d="M12 3v18M3 12h18" />
       <rect x="5" y="5" width="14" height="14" rx="3" />
     </svg>
-  )
-}
-
-function AboutUsSection() {
-  return (
-    <section
-      id="about"
-      className="relative scroll-mt-[74px] border-t border-slate-200/80 bg-[linear-gradient(180deg,#f8fafc_0%,#f1f5f9_100%)] pt-[96px] pb-[104px] max-[780px]:pt-[68px] max-[780px]:pb-[76px]"
-      aria-label="About Zonortho"
-    >
-      <div className={SHELL}>
-        <div className="grid grid-cols-[1.04fr_0.96fr] items-center gap-[54px] max-[1120px]:grid-cols-1 max-[1120px]:gap-8">
-          <div className="overflow-hidden rounded-[16px] border border-slate-200 bg-white [box-shadow:0_22px_54px_rgba(15,23,42,0.1)]">
-            <img
-              src={aboutMainImg}
-              alt="Patient seated with bilateral prosthetic legs during rehabilitation"
-              className="block h-auto w-full object-cover"
-            />
-          </div>
-
-          <div>
-            <h2 className="m-0 text-[clamp(26px,3vw,35px)] font-bold leading-[1.24] tracking-[-0.02em] text-[#0f172a]">
-              About Zonortho — Prosthetics &amp;
-              <br />
-              Orthotics Specialists in Ratlam
-            </h2>
-            <span
-              className="mt-[18px] mb-[26px] block h-[2.5px] w-[68px] rounded-full bg-[linear-gradient(90deg,#1d5fd6,#10b981)]"
-              aria-hidden="true"
-            />
-            <h3 className="mb-[14px] text-[18px] font-bold text-slate-800">
-              One of the finest &amp; most advanced therapy
-            </h3>
-            <p className="mb-[30px] text-[15px] leading-[1.76] text-slate-600">
-              At Zonortho, we&apos;re dedicated to pioneering cutting-edge
-              solutions in prosthetic technology. With a focus on innovation
-              and individualized care, we strive to empower our clients to
-              reclaim their mobility and independence.
-            </p>
-            <div className="flex items-center gap-5">
-              <a
-                href="https://wa.me/919424526821?text=Hello%20Zonortho%20Healthcare%2C%20I%20would%20like%20to%20get%20in%20touch."
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center rounded-[6px] bg-[#1b8fe5] px-7 py-[13px] text-[12.5px] font-bold uppercase tracking-[0.08em] text-white [box-shadow:0_10px_24px_rgba(27,143,229,0.28)] [transition:background_0.18s_ease,transform_0.18s_ease,box-shadow_0.18s_ease] hover:-translate-y-0.5 hover:bg-[#1474bd] hover:[box-shadow:0_14px_30px_rgba(27,143,229,0.38)]"
-              >
-                CONTACT US
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <hr className="mt-[62px] mb-[54px] border-0 border-t border-slate-200 max-[780px]:mt-[44px] max-[780px]:mb-[38px]" />
-
-        <div className="grid grid-cols-2 gap-9 max-[1120px]:grid-cols-1 max-[1120px]:gap-8">
-          <article className="grid grid-cols-[0.95fr_1.05fr] items-start gap-6 max-[780px]:grid-cols-1 max-[780px]:gap-4">
-            <div className="aspect-[3/2] overflow-hidden rounded-[12px] border border-slate-200 bg-white [box-shadow:0_14px_34px_rgba(15,23,42,0.08)]">
-              <img
-                src={aboutMissionImg}
-                alt="Custom prosthetic limbs built for mobility and dignity"
-                className="block h-full w-full object-cover"
-              />
-            </div>
-            <div>
-              <h3 className="mb-[10px] text-[18px] font-bold text-[#0f172a]">Our Mission</h3>
-              <p className="mb-4 text-[14px] leading-[1.72] text-slate-600">
-                Our mission is to restore mobility, dignity, and independence
-                for every patient through world-class prosthetic and orthotic
-                care — from Jaipur Foot and artificial limbs to custom AFO,
-                KAFO, and diabetic foot solutions.
-              </p>
-              <a
-                href="#services"
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#1d5fd6] [transition:color_0.18s_ease,transform_0.18s_ease] hover:translate-x-[3px] hover:text-[#0f172a]"
-              >
-                READ MORE <span aria-hidden="true">▸</span>
-              </a>
-            </div>
-          </article>
-
-          <article className="grid grid-cols-[0.95fr_1.05fr] items-start gap-6 max-[780px]:grid-cols-1 max-[780px]:gap-4">
-            <div className="aspect-[3/2] overflow-hidden rounded-[12px] border border-slate-200 bg-white [box-shadow:0_14px_34px_rgba(15,23,42,0.08)]">
-              <img
-                src={aboutVisionImg}
-                alt="Patient practicing confident walking with a prosthetic limb"
-                className="block h-full w-full object-cover"
-              />
-            </div>
-            <div>
-              <h3 className="mb-[10px] text-[18px] font-bold text-[#0f172a]">Our Vision</h3>
-              <p className="mb-4 text-[14px] leading-[1.72] text-slate-600">
-                Our vision is to be India&apos;s most trusted prosthetics and
-                orthotics centre — advancing rehabilitation with modern
-                technology, custom-fitted limbs and braces, and lifelong
-                support so everyone can walk with confidence.
-              </p>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#1d5fd6] [transition:color_0.18s_ease,transform_0.18s_ease] hover:translate-x-[3px] hover:text-[#0f172a]"
-              >
-                READ MORE <span aria-hidden="true">▸</span>
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
   )
 }
 
@@ -330,7 +221,7 @@ function HomeCarousel({ slideIndex, onPrev, onNext, onSelect }) {
 
       <div
         key={slide.id}
-        className="mx-auto grid w-[min(1040px,100%)] grid-cols-[1.08fr_0.92fr] items-center gap-[38px] [animation:slideReveal_0.45s_cubic-bezier(0.22,1,0.36,1)_forwards] max-[780px]:grid-cols-1 max-[780px]:gap-5 motion-reduce:animate-none"
+        className="mx-auto grid w-[min(1040px,100%)] grid-cols-[1.08fr_0.92fr] items-center gap-[38px] max-[780px]:grid-cols-1 max-[780px]:gap-5 motion-reduce:animate-none"
       >
         <article className="rounded-[18px] border border-slate-200/90 bg-white px-[42px] py-[44px] text-left [box-shadow:0_24px_60px_rgba(15,23,42,0.08)] max-[780px]:order-2 max-[780px]:px-[22px] max-[780px]:py-[26px]">
           <span className="block font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#1d5fd6]">
@@ -392,8 +283,11 @@ function HomeCarousel({ slideIndex, onPrev, onNext, onSelect }) {
 }
 
 function App() {
+  const [pathname, setPathname] = useState(() =>
+    typeof window === 'undefined' ? '/' : window.location.pathname,
+  )
   const [showIntro, setShowIntro] = useState(() => {
-    if (typeof window === 'undefined') return false
+    if (typeof window === 'undefined' || window.location.pathname !== '/') return false
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   })
   const [replayKey, setReplayKey] = useState(0)
@@ -416,8 +310,26 @@ function App() {
   }
 
   useEffect(() => {
+    const handlePopState = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
+
+  useEffect(() => {
+    document.title =
+      pathname === '/about'
+        ? 'About Zonortho Healthcare — Mobility that simply works'
+        : 'Zonortho Healthcare — Mobility that simply works'
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname])
+
+  useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
+      if (pathname === '/about') {
+        setOverLight(true)
+        return
+      }
       const homeEl = document.getElementById('home')
       const footerEl = document.getElementById('contact')
       if (homeEl) {
@@ -434,7 +346,7 @@ function App() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     const target = document.getElementById('home')
@@ -461,15 +373,34 @@ function App() {
   }, [homeInView])
 
   const handleNavClick = (e, item) => {
+    if (item.isAbout) {
+      e.preventDefault()
+      window.history.pushState({}, '', '/about')
+      setPathname('/about')
+      return
+    }
     if (item.isHome) {
       e.preventDefault()
-      document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
+      window.history.pushState({}, '', '/')
+      setPathname('/')
+      window.setTimeout(() => {
+        document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
+      }, 0)
+      return
+    }
+    if (typeof item.href === 'string' && item.href.startsWith('#') && pathname !== '/') {
+      e.preventDefault()
+      window.history.pushState({}, '', `/${item.href}`)
+      setPathname('/')
+      window.setTimeout(() => {
+        document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' })
+      }, 0)
     }
   }
 
   return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-[var(--void)] text-[var(--text)]">
-      {showIntro && <BootPreloader onComplete={handleIntroComplete} />}
+    <div id="top" className="min-h-screen overflow-x-clip bg-[#03040a] text-white">
+      {pathname === '/' && showIntro && <BootPreloader onComplete={handleIntroComplete} />}
 
       <Header
         scrolled={scrolled}
@@ -478,39 +409,41 @@ function App() {
         onNavClick={handleNavClick}
       />
 
-      <main>
-        {/* Monumental Cosmic Arc Hero Stage */}
-        <Hero
-          replayKey={replayKey}
-          onReplayLogo={() => setReplayKey((k) => k + 1)}
-          onReplayIntro={() => setShowIntro(true)}
-        />
-
-        {/* Home 3-Slide Showcase Band (reached by scrolling down or clicking HOME) */}
-        <section
-          id="home"
-          className="relative flex min-h-[100svh] scroll-mt-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_0%,#eef4ff_0%,#f8fafc_55%,#f1f5f9_100%)] pt-[118px] pb-[56px] max-[780px]:pt-[96px] max-[780px]:pb-[48px]"
-        >
-          <HomeCarousel
-            slideIndex={slideIndex}
-            onPrev={showPrevSlide}
-            onNext={showNextSlide}
-            onSelect={setSlideIndex}
+      {pathname === '/about' ? (
+        <AboutPage />
+      ) : (
+        <main>
+          {/* Monumental Cosmic Arc Hero Stage */}
+          <Hero
+            replayKey={replayKey}
+            onReplayLogo={() => setReplayKey((k) => k + 1)}
+            onReplayIntro={() => setShowIntro(true)}
           />
-        </section>
 
-        {/* Core Services 4-Card Section (below Home, same cosmic background) */}
-        <CoreServicesSection />
+          {/* Home 3-Slide Showcase Band (reached by scrolling down or clicking HOME) */}
+          <section
+            id="home"
+            className="relative flex min-h-[100svh] scroll-mt-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_0%,#eef4ff_0%,#f8fafc_55%,#f1f5f9_100%)] pt-[118px] pb-[56px] max-[780px]:pt-[96px] max-[780px]:pb-[48px]"
+          >
+            <HomeCarousel
+              slideIndex={slideIndex}
+              onPrev={showPrevSlide}
+              onNext={showNextSlide}
+              onSelect={setSlideIndex}
+            />
+          </section>
 
-        {/* About Us Section (Mission & Vision, same cosmic background) */}
-        <AboutUsSection />
-      </main>
+          {/* Core Services 4-Card Section (below Home, same cosmic background) */}
+          <CoreServicesSection />
+        </main>
+      )}
 
       <Footer
         onHomeClick={(e) => {
           e.preventDefault()
-          document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
+          handleNavClick(e, { isHome: true })
         }}
+        onAboutClick={(e) => handleNavClick(e, { isAbout: true })}
       />
 
       <a

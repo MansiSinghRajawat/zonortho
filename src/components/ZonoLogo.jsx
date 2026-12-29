@@ -28,7 +28,7 @@ export function ZonoHeroLogo({ replayKey = 0, onReplay }) {
           <svg
             key={`${ch}-${idx}`}
             viewBox="0 0 88 52"
-            className="h-auto w-[clamp(28px,7.6vw,88px)] overflow-visible opacity-0 [animation:glyphSettle_1.15s_cubic-bezier(0.18,0.88,0.24,1)_forwards] [animation-delay:var(--d)] [transform:translateX(calc(var(--sx)*-0.55))_scaleY(0.68)] [transition:transform_0.25s_ease,filter_0.25s_ease] group-hover:[filter:drop-shadow(0_0_18px_rgba(130,178,255,0.9))] max-[780px]:w-[clamp(22px,8.8vw,40px)] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:[filter:none] motion-reduce:[transform:none]"
+            className="h-auto w-[clamp(28px,7.6vw,88px)] overflow-visible opacity-100 [transition:transform_0.25s_ease,filter_0.25s_ease] group-hover:[filter:drop-shadow(0_0_18px_rgba(130,178,255,0.9))] max-[780px]:w-[clamp(22px,8.8vw,40px)] motion-reduce:[filter:none] motion-reduce:[transform:none]"
             style={{
               '--d': `${Math.abs(idx - mid) * 0.08 + 0.08}s`,
               '--sx': `${spread}px`,
@@ -37,7 +37,7 @@ export function ZonoHeroLogo({ replayKey = 0, onReplay }) {
             aria-hidden="true"
           >
             <path
-              className="opacity-[0.42] blur-[4.5px] [animation:strokeDraw_1.05s_cubic-bezier(0.22,1,0.36,1)_forwards] [animation-delay:var(--sd)] [stroke-dasharray:1] [stroke-dashoffset:1] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:[filter:none] motion-reduce:[stroke-dashoffset:0] motion-reduce:[transform:none]"
+              className="opacity-[0.42] blur-[4.5px] motion-reduce:opacity-100 motion-reduce:[filter:none]"
               d={GLYPHS[ch]}
               fill="none"
               stroke="#6ca0ff"
@@ -47,7 +47,7 @@ export function ZonoHeroLogo({ replayKey = 0, onReplay }) {
               pathLength="1"
             />
             <path
-              className="[animation:strokeDraw_1.05s_cubic-bezier(0.22,1,0.36,1)_forwards] [animation-delay:var(--sd)] [stroke-dasharray:1] [stroke-dashoffset:1] motion-reduce:animate-none motion-reduce:opacity-100 motion-reduce:[filter:none] motion-reduce:[stroke-dashoffset:0] motion-reduce:[transform:none]"
+              className="motion-reduce:opacity-100 motion-reduce:[filter:none]"
               d={GLYPHS[ch]}
               fill="none"
               stroke="#ffffff"
@@ -67,10 +67,13 @@ export function ZonoNavLogo({ compact = false }) {
   const primary = ['Z', 'O', 'N']
   const secondary = ['O', 'R', 'T', 'H', 'O']
   return (
-    <span className={`argus-nav-logo ${compact ? 'compact' : ''}`} aria-label="Zonortho">
-      <span className="nav-glyph-group bold">
+    <span
+      className={`inline-flex items-center ${compact ? 'scale-90' : ''}`}
+      aria-label="Zonortho"
+    >
+      <span className="inline-flex items-center">
         {primary.map((ch, i) => (
-          <svg key={`p-${i}`} viewBox="0 0 88 52" className="nav-glyph" aria-hidden="true">
+          <svg key={`p-${i}`} viewBox="0 0 88 52" className="h-5 w-[34px]" aria-hidden="true">
             <path
               d={GLYPHS[ch]}
               fill="none"
@@ -82,9 +85,9 @@ export function ZonoNavLogo({ compact = false }) {
           </svg>
         ))}
       </span>
-      <span className="nav-glyph-group light">
+      <span className="ml-1 inline-flex items-center">
         {secondary.map((ch, i) => (
-          <svg key={`s-${i}`} viewBox="0 0 88 52" className="nav-glyph" aria-hidden="true">
+          <svg key={`s-${i}`} viewBox="0 0 88 52" className="h-5 w-[34px]" aria-hidden="true">
             <path
               d={GLYPHS[ch]}
               fill="none"
