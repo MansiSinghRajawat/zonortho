@@ -294,19 +294,10 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [overLight, setOverLight] = useState(false)
   const [homeInView, setHomeInView] = useState(false)
-  const [slideIndex, setSlideIndex] = useState(0)
 
   const handleIntroComplete = () => {
     setShowIntro(false)
     setReplayKey((k) => k + 1)
-  }
-
-  const showPrevSlide = () => {
-    setSlideIndex((i) => (i - 1 + HOME_SLIDES.length) % HOME_SLIDES.length)
-  }
-
-  const showNextSlide = () => {
-    setSlideIndex((i) => (i + 1) % HOME_SLIDES.length)
   }
 
   useEffect(() => {
@@ -358,19 +349,6 @@ function App() {
     observer.observe(target)
     return () => observer.disconnect()
   }, [])
-
-  useEffect(() => {
-    if (!homeInView) return undefined
-    const onKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') {
-        setSlideIndex((i) => (i - 1 + HOME_SLIDES.length) % HOME_SLIDES.length)
-      } else if (e.key === 'ArrowRight') {
-        setSlideIndex((i) => (i + 1) % HOME_SLIDES.length)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [homeInView])
 
   const handleNavClick = (e, item) => {
     if (item.isAbout) {
