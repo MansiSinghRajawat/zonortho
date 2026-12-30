@@ -3,6 +3,9 @@ import BootPreloader from './components/BootPreloader'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Hero from './components/hero/Hero'
+import ClinicalShowcase from './components/home/ClinicalShowcase'
+import CoreServices from './components/home/CoreServices'
+import FaqSection from './components/home/FaqSection'
 import AboutPage from './pages/AboutPage'
 import slide1Img from './assets/slide-1.jpg'
 import slide2Img from './assets/slide-2.jpg'
@@ -294,6 +297,17 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [overLight, setOverLight] = useState(false)
   const [homeInView, setHomeInView] = useState(false)
+  const [slideIndex, setSlideIndex] = useState(0)
+
+  const showPrevSlide = () => {
+    setSlideIndex((current) =>
+      current === 0 ? HOME_SLIDES.length - 1 : current - 1,
+    )
+  }
+
+  const showNextSlide = () => {
+    setSlideIndex((current) => (current + 1) % HOME_SLIDES.length)
+  }
 
   const handleIntroComplete = () => {
     setShowIntro(false)
@@ -398,21 +412,10 @@ function App() {
             onReplayIntro={() => setShowIntro(true)}
           />
 
-          {/* Home 3-Slide Showcase Band (reached by scrolling down or clicking HOME) */}
-          <section
-            id="home"
-            className="relative flex min-h-[100svh] scroll-mt-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_0%,#eef4ff_0%,#f8fafc_55%,#f1f5f9_100%)] pt-[118px] pb-[56px] max-[780px]:pt-[96px] max-[780px]:pb-[48px]"
-          >
-            <HomeCarousel
-              slideIndex={slideIndex}
-              onPrev={showPrevSlide}
-              onNext={showNextSlide}
-              onSelect={setSlideIndex}
-            />
-          </section>
-
-          {/* Core Services 4-Card Section (below Home, same cosmic background) */}
-          <CoreServicesSection />
+          {/* Home sections after the hero */}
+          <ClinicalShowcase />
+          <CoreServices />
+          <FaqSection />
         </main>
       )}
 
