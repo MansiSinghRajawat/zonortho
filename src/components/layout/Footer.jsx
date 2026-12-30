@@ -6,13 +6,13 @@ const WA_CONSULT_URL =
 const WA_CONTACT_URL =
   'https://wa.me/919424526821?text=Hello%20Zonortho%20Healthcare%2C%20I%20would%20like%20to%20get%20in%20touch.'
 const MAPS_URL =
-  'https://goo.gl/maps/eEFNvH8goNizRK1q7?g_st=aw'
+  'https://www.google.com/maps/search/?api=1&query=Rajawat+bhawan+Station+Road+Namli+Ratlam+Madhya+Pradesh+457222'
 
 const COL_HEADING = 'mb-3.5 text-[12.5px] font-semibold tracking-[0.06em] text-white'
 const COL_LINK =
   'inline-block text-[13.5px] leading-[1.6] text-[rgba(210,224,252,0.64)] transition-colors duration-150 hover:text-white'
 
-export default function Footer({ onHomeClick, onAboutClick }) {
+export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
   return (
     <footer
       id="contact"
@@ -31,11 +31,12 @@ export default function Footer({ onHomeClick, onAboutClick }) {
       {/* Compact Editorial Headline & CTA */}
       <div className="relative z-10 mx-auto max-w-[1240px] px-5 pt-12 pb-2 text-center sm:px-6 sm:pt-14 lg:px-8">
         <h2 className="mx-auto max-w-2xl text-[clamp(22px,3vw,34px)] font-bold leading-[1.18] tracking-[-0.025em] text-white">
-          Quality You Trust, Care You Deserve
+          Restoring mobility, dignity, and independence every day
         </h2>
 
         <p className="mx-auto mt-2.5 max-w-lg text-[14px] leading-relaxed text-[rgba(214,226,252,0.68)]">
-          Every product reflects our commitment to quality, reliability, and your well-being. Because your trust is not just our promise, it's our responsibility.
+          Personalised prosthetics, orthotics, diabetic footcare, and silicone
+          restoration — clinic &amp; home-visit care from Ratlam.
         </p>
 
         <div className="mt-5 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
@@ -83,7 +84,7 @@ export default function Footer({ onHomeClick, onAboutClick }) {
               aria-label="Zonortho Healthcare"
               onClick={(e) => {
                 e.preventDefault()
-                onHomeClick?.(e)
+                window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
             >
               <img
@@ -125,10 +126,42 @@ export default function Footer({ onHomeClick, onAboutClick }) {
           <div className="lg:col-span-2">
             <h3 className={COL_HEADING}>Services</h3>
             <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              <li><a href="#prosthetics" className={COL_LINK}>Prosthetics</a></li>
-              <li><a href="#orthotics" className={COL_LINK}>Orthotics</a></li>
-              <li><a href="#foot-care" className={COL_LINK}>Foot Care</a></li>
-              <li><a href="#products" className={COL_LINK}>All Products</a></li>
+              <li>
+                <a
+                  href="/services/prosthetics"
+                  onClick={(e) => onNavigate?.(e, { href: '/services/prosthetics', isRoute: true })}
+                  className={COL_LINK}
+                >
+                  Prosthetics
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/orthotics"
+                  onClick={(e) => onNavigate?.(e, { href: '/services/orthotics', isRoute: true })}
+                  className={COL_LINK}
+                >
+                  Orthotics
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/foot-care"
+                  onClick={(e) => onNavigate?.(e, { href: '/services/foot-care', isRoute: true })}
+                  className={COL_LINK}
+                >
+                  Foot Care
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/services/silicone-restoration"
+                  onClick={(e) => onNavigate?.(e, { href: '/services/silicone-restoration', isRoute: true })}
+                  className={COL_LINK}
+                >
+                  Silicone Restoration
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -138,7 +171,15 @@ export default function Footer({ onHomeClick, onAboutClick }) {
             <ul className="m-0 flex list-none flex-col gap-2 p-0">
               <li><a href="#home" onClick={onHomeClick} className={COL_LINK}>Home</a></li>
               <li><a href="/about" onClick={onAboutClick} className={COL_LINK}>About Us</a></li>
-              <li><a href="#services" className={COL_LINK}>All Services</a></li>
+              <li>
+                <a
+                  href="/products"
+                  onClick={(e) => onNavigate?.(e, { href: '/products', isRoute: true })}
+                  className={COL_LINK}
+                >
+                  All Products
+                </a>
+              </li>
               <li>
                 <a
                   href={WA_CONTACT_URL}
@@ -182,7 +223,9 @@ export default function Footer({ onHomeClick, onAboutClick }) {
                   <span>Station Road, Namli, Ratlam (M.P.) 457222</span>
                   <span className="mt-1 inline-flex items-center gap-1 text-[12px] font-medium text-[#63a3ff] transition-colors group-hover:text-white">
                     Open in Google Maps
-                    <span aria-hidden="true">↗</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
                   </span>
                 </a>
               </li>

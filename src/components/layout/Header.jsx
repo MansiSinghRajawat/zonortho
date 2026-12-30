@@ -6,10 +6,11 @@ import SocialIcons from './SocialIcons'
 const SERVICE_ITEMS = [
   {
     label: 'Prosthetics',
-    href: '#prosthetics',
+    href: '/services/prosthetics',
+    isRoute: true,
     desc: 'Artificial limbs, BK/AK & running blades',
     iconBgDark: 'bg-[#4f9dff]/15 text-[#7eb6ff] border-[#4f9dff]/25 group-hover/item:bg-[#4f9dff] group-hover/item:text-[#060918]',
-    iconBgLight: 'bg-[#eff6ff] text-[#1d5fd6] border-[#1d5fd6]/20 group-hover/item:bg-[#1d5fd6] group-hover/item:text-white',
+    iconBgLight: 'bg-[#eff6ff] text-[#1d5fd6] border-[#1d5fd6]/15 group-hover/item:bg-[#1d5fd6] group-hover/item:text-white',
     hoverTextLight: 'group-hover/item:text-[#1d5fd6]',
     hoverTextDark: 'group-hover/item:text-[#7eb6ff]',
     icon: (
@@ -23,12 +24,13 @@ const SERVICE_ITEMS = [
   },
   {
     label: 'Orthotics',
-    href: '#orthotics',
+    href: '/services/orthotics',
+    isRoute: true,
     desc: 'AFO, KAFO, knee & spinal braces',
-    iconBgDark: 'bg-[#2ee0a6]/15 text-[#4ef0bc] border-[#2ee0a6]/25 group-hover/item:bg-[#2ee0a6] group-hover/item:text-[#060918]',
-    iconBgLight: 'bg-[#f0fdfa] text-[#0d9488] border-[#0d9488]/20 group-hover/item:bg-[#0d9488] group-hover/item:text-white',
-    hoverTextLight: 'group-hover/item:text-[#0d9488]',
-    hoverTextDark: 'group-hover/item:text-[#4ef0bc]',
+    iconBgDark: 'bg-[#4f9dff]/15 text-[#7eb6ff] border-[#4f9dff]/25 group-hover/item:bg-[#4f9dff] group-hover/item:text-[#060918]',
+    iconBgLight: 'bg-[#eff6ff] text-[#1d5fd6] border-[#1d5fd6]/15 group-hover/item:bg-[#1d5fd6] group-hover/item:text-white',
+    hoverTextLight: 'group-hover/item:text-[#1d5fd6]',
+    hoverTextDark: 'group-hover/item:text-[#7eb6ff]',
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="6.5" y="3.5" width="11" height="4.5" rx="1.5" />
@@ -41,12 +43,13 @@ const SERVICE_ITEMS = [
   },
   {
     label: 'Foot Care',
-    href: '#foot-care',
+    href: '/services/foot-care',
+    isRoute: true,
     desc: 'Custom insoles & diabetic footcare',
-    iconBgDark: 'bg-[#ff9c4d]/15 text-[#ffb373] border-[#ff9c4d]/25 group-hover/item:bg-[#ff9c4d] group-hover/item:text-[#060918]',
-    iconBgLight: 'bg-[#fffbeb] text-[#d97706] border-[#d97706]/20 group-hover/item:bg-[#d97706] group-hover/item:text-white',
-    hoverTextLight: 'group-hover/item:text-[#b45309]',
-    hoverTextDark: 'group-hover/item:text-[#ffb373]',
+    iconBgDark: 'bg-[#4f9dff]/15 text-[#7eb6ff] border-[#4f9dff]/25 group-hover/item:bg-[#4f9dff] group-hover/item:text-[#060918]',
+    iconBgLight: 'bg-[#eff6ff] text-[#1d5fd6] border-[#1d5fd6]/15 group-hover/item:bg-[#1d5fd6] group-hover/item:text-white',
+    hoverTextLight: 'group-hover/item:text-[#1d5fd6]',
+    hoverTextDark: 'group-hover/item:text-[#7eb6ff]',
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4.5 16.5c1.5 2 4.3 2.5 7 1.8 2.8-.7 5.2-1.2 7.5-.2 1.2.5 2.1-.3 1.9-1.4-.4-2.1-2.5-3.2-5-3.2-2.2 0-4 .7-6.2.7-1.6 0-3-.6-4-1.5-.8-.7-1.8-.3-1.8.8 0 1 .2 2.1.6 3Z" />
@@ -57,12 +60,13 @@ const SERVICE_ITEMS = [
   },
   {
     label: 'Silicone Cosmetic Restoration',
-    href: '#prosthetics',
+    href: '/services/silicone-restoration',
+    isRoute: true,
     desc: 'Lifelike silicone fingers, toes & feet',
-    iconBgDark: 'bg-[#a68cff]/15 text-[#c2b0ff] border-[#a68cff]/25 group-hover/item:bg-[#a68cff] group-hover/item:text-[#060918]',
-    iconBgLight: 'bg-[#f5f3ff] text-[#7c3aed] border-[#7c3aed]/20 group-hover/item:bg-[#7c3aed] group-hover/item:text-white',
-    hoverTextLight: 'group-hover/item:text-[#7c3aed]',
-    hoverTextDark: 'group-hover/item:text-[#c2b0ff]',
+    iconBgDark: 'bg-[#4f9dff]/15 text-[#7eb6ff] border-[#4f9dff]/25 group-hover/item:bg-[#4f9dff] group-hover/item:text-[#060918]',
+    iconBgLight: 'bg-[#eff6ff] text-[#1d5fd6] border-[#1d5fd6]/15 group-hover/item:bg-[#1d5fd6] group-hover/item:text-white',
+    hoverTextLight: 'group-hover/item:text-[#1d5fd6]',
+    hoverTextDark: 'group-hover/item:text-[#7eb6ff]',
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M18 11V6a2 2 0 0 0-4 0v5" />
@@ -77,10 +81,10 @@ const PRIMARY_LINKS = [
   { label: 'Home', href: '#home', isHome: true },
   { label: 'About Us', href: '/about', isAbout: true },
   { label: 'Services', isDropdown: true },
-  { label: 'Products', href: '#products' },
+  { label: 'Products', href: '/products', isRoute: true },
 ]
 
-export default function Header({ scrolled, overLight = false, homeInView, onNavClick }) {
+export default function Header({ scrolled, overLight = false, homeInView, pathname = '/', onNavClick }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true)
@@ -216,6 +220,7 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
             <ul className="m-0 flex list-none items-center gap-6 p-0 xl:gap-8">
               {PRIMARY_LINKS.map((item) => {
                 if (item.isDropdown) {
+                  const isServiceActive = pathname.startsWith('/services/')
                   return (
                     <li
                       key={item.label}
@@ -231,11 +236,11 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
                         onClick={() => setServicesOpen((o) => !o)}
                         className={`group relative inline-flex cursor-pointer items-center gap-1 rounded-md py-2 font-sans text-[13.5px] font-medium tracking-[0.01em] whitespace-nowrap transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d5fd6]/45 ${
                           isLight
-                            ? servicesOpen
-                              ? 'text-[#1d5fd6]'
+                            ? servicesOpen || isServiceActive
+                              ? 'font-semibold text-[#1d5fd6]'
                               : 'text-slate-600 hover:text-[#0f172a]'
-                            : servicesOpen
-                              ? 'text-white'
+                            : servicesOpen || isServiceActive
+                              ? 'font-semibold text-white'
                               : 'text-white/75 hover:text-white'
                         }`}
                       >
@@ -371,8 +376,8 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
                             }`}
                           >
                             <a
-                              href="#services"
-                              onClick={(e) => handleLinkClick(e, { href: '#services' })}
+                              href="/products"
+                              onClick={(e) => handleLinkClick(e, { href: '/products', isRoute: true })}
                               className={`inline-flex items-center gap-1.5 font-bold transition-colors ${
                                 isLight
                                   ? 'text-[#1d5fd6] hover:text-[#0f172a]'
@@ -393,7 +398,9 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
                               }`}
                             >
                               <span>Book consultation</span>
-                              <span aria-hidden="true">↗</span>
+                              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10" />
+                              </svg>
                             </a>
                           </div>
                         </div>
@@ -402,7 +409,10 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
                   )
                 }
 
-                const isActive = Boolean(item.isHome && homeInView)
+                const isActive =
+                  (item.isHome && pathname === '/' && homeInView) ||
+                  (item.isAbout && pathname === '/about') ||
+                  (item.isRoute && pathname === item.href)
                 return (
                   <li key={item.label}>
                     <a
@@ -681,7 +691,10 @@ export default function Header({ scrolled, overLight = false, homeInView, onNavC
                   )
                 }
 
-                const isActive = Boolean(item.isHome && homeInView)
+                const isActive =
+                  (item.isHome && pathname === '/' && homeInView) ||
+                  (item.isAbout && pathname === '/about') ||
+                  (item.isRoute && pathname === item.href)
                 return (
                   <li key={item.label}>
                     <a

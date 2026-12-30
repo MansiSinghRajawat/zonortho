@@ -6,7 +6,7 @@ import CareJourney from '../components/about/CareJourney'
 
 const SHELL = 'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
 
-export default function AboutPage() {
+export default function AboutPage({ onNavigate }) {
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -65,7 +65,8 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex items-center gap-4 max-[480px]:items-stretch max-[480px]:flex-col">
               <a
-                href="/#services"
+                href="/products"
+                onClick={(e) => onNavigate?.(e, { href: '/products', isRoute: true })}
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#111827] px-7 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#1d5fd6]"
               >
                 Explore services
