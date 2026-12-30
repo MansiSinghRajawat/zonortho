@@ -2,33 +2,11 @@ import { useState } from 'react'
 import aboutMainImg from '../assets/about-main-4k.jpg'
 import aboutMissionImg from '../assets/about-mission-4k.jpg'
 import aboutVisionImg from '../assets/about-vision-4k.jpg'
+import CareJourney from '../components/about/CareJourney'
 
 const SHELL = 'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
 
-const CARE_STEPS = [
-  {
-    number: '01',
-    title: 'Assessment',
-    copy: 'We listen, measure, and understand your movement, lifestyle, and goals.',
-  },
-  {
-    number: '02',
-    title: 'Design',
-    copy: 'Your solution is planned around comfort, function, anatomy, and confidence.',
-  },
-  {
-    number: '03',
-    title: 'Fitting',
-    copy: 'We refine every detail until the fit feels secure and movement feels natural.',
-  },
-  {
-    number: '04',
-    title: 'Follow-up',
-    copy: 'Long-term support, adjustment, and guidance keep you moving comfortably.',
-  },
-]
-
-export default function AboutPage() {
+export default function AboutPage({ onNavigate }) {
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -87,7 +65,8 @@ export default function AboutPage() {
             </p>
             <div className="mt-8 flex items-center gap-4 max-[480px]:items-stretch max-[480px]:flex-col">
               <a
-                href="/#services"
+                href="/products"
+                onClick={(e) => onNavigate?.(e, { href: '/products', isRoute: true })}
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[#111827] px-7 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#1d5fd6]"
               >
                 Explore services
@@ -110,7 +89,7 @@ export default function AboutPage() {
               <img
                 src={aboutMainImg}
                 alt="A specialist fitting a patient with prosthetic mobility equipment"
-                className="h-full w-full object-cover object-[50%_55%]"
+                className="h-full w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(15,23,42,0.46))]" aria-hidden="true" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-white">
@@ -208,19 +187,19 @@ export default function AboutPage() {
             </p>
           </article>
 
-          <article className="group relative min-h-[330px] overflow-hidden rounded-[24px] border border-white/10 p-9 max-[780px]:min-h-[300px] max-[780px]:p-7">
+          <article className="group relative min-h-[330px] overflow-hidden rounded-[24px] border border-white/10 bg-[#0b111c] p-9 max-[780px]:min-h-[300px] max-[780px]:p-7">
             <img
               src={aboutVisionImg}
-              alt="A patient gaining confidence through prosthetic mobility"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              alt="Precision carbon-fiber prosthetic knee joint, titanium pylon, and prosthetic foot"
+              className="absolute inset-0 h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,13,28,0.94)_0%,rgba(8,13,28,0.68)_70%,rgba(8,13,28,0.28)_100%)]" aria-hidden="true" />
-            <div className="relative z-10">
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,13,24,0.88)_0%,rgba(8,13,24,0.52)_52%,rgba(8,13,24,0.06)_100%)]" aria-hidden="true" />
+            <div className="relative z-10 max-w-[350px]">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9bc2ff]">Our vision</span>
-              <h2 className="mt-5 max-w-[420px] text-[32px] font-bold leading-[1.15] tracking-[-0.03em]">
+              <h2 className="mt-5 text-[32px] font-bold leading-[1.15] tracking-[-0.03em] max-[780px]:text-[28px]">
                 Become a trusted standard for mobility care.
               </h2>
-              <p className="mt-5 max-w-[430px] text-[15px] leading-[1.75] text-white/72">
+              <p className="mt-5 text-[15px] leading-[1.75] text-white/75">
                 To bring modern technology, honest guidance, and lasting support
                 to every patient and community we serve.
               </p>
@@ -229,42 +208,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Care process */}
-      <section className="py-20 max-[780px]:py-14" aria-labelledby="process-title">
-        <div className={SHELL}>
-          <div className="mb-12 flex items-end justify-between gap-8 max-[780px]:mb-8 max-[780px]:items-start max-[780px]:flex-col">
-            <div>
-              <span className="mb-4 block text-[11px] font-bold uppercase tracking-[0.18em] text-[#1d5fd6]">
-                Your journey
-              </span>
-              <h2 id="process-title" className="m-0 max-w-[700px] text-[clamp(34px,4vw,50px)] font-bold leading-[1.08] tracking-[-0.04em] text-[#111827]">
-                Simple care. Carefully delivered.
-              </h2>
-            </div>
-            <p className="mb-1 max-w-[330px] text-[14px] leading-[1.7] text-slate-500">
-              One continuous process, from first conversation to confident movement.
-            </p>
-          </div>
-
-          <ol className="grid grid-cols-4 border-t border-slate-300 max-[980px]:grid-cols-2 max-[780px]:grid-cols-1">
-            {CARE_STEPS.map((step, index) => (
-              <li
-                key={step.number}
-                className={`relative px-6 pt-8 pb-4 max-[980px]:pb-8 max-[780px]:px-1 ${
-                  index < CARE_STEPS.length - 1 ? 'border-r border-slate-200 max-[980px]:even:border-r-0 max-[780px]:border-r-0' : ''
-                }`}
-              >
-                <span className="absolute -top-[7px] left-6 h-[13px] w-[13px] rounded-full border-[3px] border-[#f7f8fa] bg-[#1d5fd6] ring-1 ring-[#1d5fd6] max-[780px]:left-1" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-bold tracking-[0.16em] text-[#1d5fd6]">
-                  {step.number}
-                </span>
-                <h3 className="mt-4 mb-3 text-[21px] font-bold text-[#111827]">{step.title}</h3>
-                <p className="mb-0 max-w-[230px] text-[13.5px] leading-[1.72] text-slate-500">{step.copy}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* Animated Care Process */}
+      <CareJourney />
 
       {/* Enquiry form */}
       <section className="pb-20 max-[780px]:pb-14" aria-labelledby="enquiry-title">

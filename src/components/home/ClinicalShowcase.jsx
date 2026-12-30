@@ -267,7 +267,11 @@ export default function ClinicalShowcase({ activeSection }) {
               </a>
 
               <a
-                href="#services"
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault()
+                  document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
+                }}
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-6 py-3.5 text-[13.5px] font-semibold text-[#0f172a] shadow-sm transition-colors duration-150 hover:border-[#1d5fd6]/40 hover:bg-[#eef4ff] hover:text-[#1d5fd6]"
               >
                 <span>Explore Services</span>

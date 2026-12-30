@@ -3,7 +3,13 @@ import BootPreloader from './components/BootPreloader'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Hero from './components/hero/Hero'
+import ClinicalShowcase from './components/home/ClinicalShowcase'
+import CoreServices from './components/home/CoreServices'
+import FaqSection from './components/home/FaqSection'
 import AboutPage from './pages/AboutPage'
+import ServiceDetailPage from './pages/ServiceDetailPage'
+import ProductsPage from './pages/ProductsPage'
+import { getServiceByPath } from './data/servicesData'
 import slide1Img from './assets/slide-1.jpg'
 import slide2Img from './assets/slide-2.jpg'
 import slide3Img from './assets/slide-3.jpg'
@@ -294,6 +300,17 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [overLight, setOverLight] = useState(false)
   const [homeInView, setHomeInView] = useState(false)
+  const [slideIndex, setSlideIndex] = useState(0)
+
+  const showPrevSlide = () => {
+    setSlideIndex((current) =>
+      current === 0 ? HOME_SLIDES.length - 1 : current - 1,
+    )
+  }
+
+  const showNextSlide = () => {
+    setSlideIndex((current) => (current + 1) % HOME_SLIDES.length)
+  }
 
   const handleIntroComplete = () => {
     setShowIntro(false)
@@ -306,27 +323,34 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
+  const activeService = getServiceByPath(pathname)
+
   useEffect(() => {
-    document.title =
-      pathname === '/about'
-        ? 'About Zonortho Healthcare — Mobility that simply works'
-        : 'Zonortho Healthcare — Mobility that simply works'
+    if (pathname === '/about') {
+      document.title = 'About Zonortho Healthcare — Mobility that simply works'
+    } else if (pathname === '/products') {
+      document.title = 'All Products — Zonortho Healthcare'
+    } else if (activeService) {
+      document.title = `${activeService.title} — Zonortho Healthcare`
+    } else {
+      document.title = 'Zonortho Healthcare — Mobility that simply works'
+    }
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }, [pathname])
+  }, [pathname, activeService])
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
-      if (pathname === '/about') {
-        setOverLight(true)
+      const footerEl = document.getElementById('contact')
+      const navBottom = window.innerWidth >= 768 ? 74 : 66
+      const beforeFooter = !footerEl || footerEl.getBoundingClientRect().top > navBottom
+      if (pathname !== '/') {
+        setOverLight(beforeFooter)
         return
       }
       const homeEl = document.getElementById('home')
-      const footerEl = document.getElementById('contact')
       if (homeEl) {
-        const navBottom = window.innerWidth >= 768 ? 74 : 66
         const passedHero = homeEl.getBoundingClientRect().top <= navBottom
-        const beforeFooter = !footerEl || footerEl.getBoundingClientRect().top > navBottom
         setOverLight(passedHero && beforeFooter)
       }
     }
@@ -351,6 +375,16 @@ function App() {
   }, [])
 
   const handleNavClick = (e, item) => {
+    if (item.isRoute && typeof item.href === 'string') {
+      e.preventDefault()
+      if (window.location.pathname !== item.href) {
+        window.history.pushState({}, '', item.href)
+        setPathname(item.href)
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+      return
+    }
     if (item.isAbout) {
       e.preventDefault()
       window.history.pushState({}, '', '/about')
@@ -361,6 +395,10 @@ function App() {
       e.preventDefault()
       window.history.pushState({}, '', '/')
       setPathname('/')
+      if (item.scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
       window.setTimeout(() => {
         document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
       }, 0)
@@ -368,7 +406,7 @@ function App() {
     }
     if (typeof item.href === 'string' && item.href.startsWith('#') && pathname !== '/') {
       e.preventDefault()
-      window.history.pushState({}, '', `/${item.href}`)
+      window.history.pushState({}, '', '/')
       setPathname('/')
       window.setTimeout(() => {
         document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' })
@@ -384,11 +422,16 @@ function App() {
         scrolled={scrolled}
         overLight={overLight}
         homeInView={homeInView}
+        pathname={pathname}
         onNavClick={handleNavClick}
       />
 
       {pathname === '/about' ? (
-        <AboutPage />
+        <AboutPage onNavigate={handleNavClick} />
+      ) : pathname === '/products' ? (
+        <ProductsPage onNavigate={handleNavClick} />
+      ) : activeService ? (
+        <ServiceDetailPage service={activeService} onNavigate={handleNavClick} />
       ) : (
         <main>
           {/* Monumental Cosmic Arc Hero Stage */}
@@ -398,21 +441,10 @@ function App() {
             onReplayIntro={() => setShowIntro(true)}
           />
 
-          {/* Home 3-Slide Showcase Band (reached by scrolling down or clicking HOME) */}
-          <section
-            id="home"
-            className="relative flex min-h-[100svh] scroll-mt-0 items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_0%,#eef4ff_0%,#f8fafc_55%,#f1f5f9_100%)] pt-[118px] pb-[56px] max-[780px]:pt-[96px] max-[780px]:pb-[48px]"
-          >
-            <HomeCarousel
-              slideIndex={slideIndex}
-              onPrev={showPrevSlide}
-              onNext={showNextSlide}
-              onSelect={setSlideIndex}
-            />
-          </section>
-
-          {/* Core Services 4-Card Section (below Home, same cosmic background) */}
-          <CoreServicesSection />
+          {/* Home sections after the hero */}
+          <ClinicalShowcase />
+          <CoreServices />
+          <FaqSection />
         </main>
       )}
 
@@ -422,6 +454,7 @@ function App() {
           handleNavClick(e, { isHome: true })
         }}
         onAboutClick={(e) => handleNavClick(e, { isAbout: true })}
+        onNavigate={handleNavClick}
       />
 
       <a
