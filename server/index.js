@@ -1,10 +1,7 @@
 import 'dotenv/config'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import express from 'express'
 import mongoose from 'mongoose'
 import cors from 'cors'
-import fs from 'node:fs'
 import GoogleReview from './models/GoogleReview.js'
 
 const app = express()
@@ -13,7 +10,21 @@ const mongoUri = process.env.MONGODB_URI
 const googleApiKey = process.env.GOOGLE_PLACES_API_KEY
 const googlePlaceId = process.env.GOOGLE_PLACE_ID
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || true }))
+const allowedOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+app.use(cors({
+  origin: allowedOrigins.length > 0
+    ? (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true)
+        } else {
+          callback(new Error('Origin not allowed'))
+        }
+      }
+    : true,
+}))
 app.use(express.json())
 
 let syncPromise = null
@@ -185,13 +196,6 @@ app.post('/api/reviews/sync', async (_request, response) => {
     })
   }
 })
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const distDir = path.resolve(__dirname, '../dist')
-if (fs.existsSync(distDir)) {
-  app.use(express.static(distDir))
-  app.use((_request, response) => response.sendFile(path.join(distDir, 'index.html')))
-}
 
 app.listen(port, async () => {
   console.log(`Zonortho API listening on http://localhost:${port}`)

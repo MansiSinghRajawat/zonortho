@@ -13,7 +13,8 @@ export default function ReviewSection() {
     const controller = new AbortController()
     const loadReviews = async () => {
       try {
-        const response = await fetch('/api/reviews?limit=20', {
+        const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+        const response = await fetch(`${apiBaseUrl}/api/reviews?limit=20`, {
           signal: controller.signal,
         })
         if (!response.ok) return
