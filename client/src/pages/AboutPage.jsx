@@ -269,6 +269,8 @@ export default function AboutPage({ onNavigate }) {
                   <option value="Prosthetics">Prosthetics</option>
                   <option value="Orthotics">Orthotics</option>
                   <option value="Foot Care">Foot Care</option>
+                  <option value="Silicone Cosmetic Restoration">Silicone Cosmetic Restoration</option>
+                  <option value="Orthopedic Supports & Braces">Orthopedic Supports &amp; Braces</option>
                   <option value="Surgical & Orthopedic Products">Surgical &amp; Orthopedic Products</option>
                   <option value="Clinic or Home-Visit Consultation">Clinic or Home-Visit Consultation</option>
                   <option value="Other Enquiry">Other Enquiry</option>

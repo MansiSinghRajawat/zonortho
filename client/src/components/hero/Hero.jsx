@@ -3,7 +3,7 @@ import clinicalProsthetics from '../../assets/clinical-prosthetics.jpg'
 export default function Hero() {
   return (
     <section
-      id="top"
+      id="home"
       className="relative overflow-hidden bg-[#f3efe4] pt-[106px] min-[781px]:pt-[118px]"
     >
       <div className="mx-auto grid min-h-[650px] w-[min(1180px,calc(100%-48px))] items-stretch min-[781px]:grid-cols-[0.92fr_1.08fr] max-[780px]:w-[calc(100%-32px)] max-[780px]:min-h-0 max-[780px]:grid-cols-1 max-[780px]:gap-8 max-[780px]:pb-10">
