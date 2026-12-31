@@ -120,8 +120,8 @@ export default function ProductCard({ product, onNavigate }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h2 className="font-serif text-[24px] leading-[1.15] text-[#17372f]">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h2 className="font-serif text-[22px] leading-[1.15] text-[#17372f] sm:text-[24px]">
           {product.name}
         </h2>
         <p className="mt-3 line-clamp-2 text-[13.5px] leading-[1.68]">

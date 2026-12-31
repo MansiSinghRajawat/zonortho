@@ -199,7 +199,7 @@ export default function Header({ scrolled, pathname = '/', onNavClick }) {
             <div
               role="menu"
               aria-label="Clinical services and categories"
-              className={`absolute top-full left-1/2 w-[620px] -translate-x-1/2 pt-3 transition-[opacity,visibility,transform] duration-200 ${
+              className={`absolute top-full left-1/2 w-[min(620px,calc(100vw-32px))] -translate-x-1/2 pt-3 transition-[opacity,visibility,transform] duration-200 ${
                 servicesOpen
                   ? 'visible translate-y-0 opacity-100'
                   : 'pointer-events-none invisible -translate-y-1.5 opacity-0'

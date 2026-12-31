@@ -78,7 +78,7 @@ export default function ProductsPage({ onNavigate }) {
               </span>
               <h1
                 id="products-title"
-                className="mt-5 max-w-[700px] font-serif text-[clamp(48px,6vw,72px)] leading-[0.96] tracking-[-0.055em] text-[#17372f]"
+                className="mt-5 max-w-[700px] font-serif text-[clamp(34px,6vw,72px)] leading-[0.98] tracking-[-0.045em] text-[#17372f]"
               >
                 Products for
                 <span className="block italic text-[#728168]">comfortable movement.</span>
@@ -132,9 +132,9 @@ export default function ProductsPage({ onNavigate }) {
 
       <section id="products-catalogue" className="scroll-mt-[82px] py-12 sm:py-16 lg:py-20">
         <div className={`${SHELL}`}>
-          <div className="grid gap-4 border-y border-[#17372f]/12 py-5 lg:grid-cols-[1fr_320px] lg:items-center">
+          <div className="grid min-w-0 gap-4 border-y border-[#17372f]/12 py-5 lg:grid-cols-[1fr_320px] lg:items-center">
             <div
-              className="flex flex-wrap gap-2"
+              className="flex min-w-0 flex-wrap gap-2"
               role="tablist"
               aria-label="Filter products by service"
             >
@@ -359,12 +359,12 @@ export default function ProductsPage({ onNavigate }) {
             </div>
           )}
 
-          <div className="mt-14 grid items-center gap-6 bg-[#17372f] p-8 text-[#dce4d7] sm:p-10 lg:grid-cols-[1fr_auto]">
+          <div className="mt-14 grid items-center gap-6 bg-[#17372f] p-6 text-[#dce4d7] sm:p-10 lg:grid-cols-[1fr_auto]">
             <div>
               <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#b9c5b2]">
                 Custom requirements
               </span>
-              <h2 className="mt-3 font-serif text-[32px] leading-[1.1] text-[#fffdf7]">
+              <h2 className="mt-3 font-serif text-[clamp(26px,3.2vw,32px)] leading-[1.12] text-[#fffdf7]">
                 Looking for a specific size or component?
               </h2>
               <p className="mt-2 text-[14px]">

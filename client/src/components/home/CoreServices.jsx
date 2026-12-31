@@ -56,7 +56,7 @@ export default function CoreServices({ onNavigate }) {
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
               Ways we can help
             </span>
-            <h2 className="mt-4 font-serif text-[clamp(38px,5vw,58px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]">
+            <h2 className="mt-4 font-serif text-[clamp(32px,5vw,58px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]">
               Our clinical services
             </h2>
           </div>
@@ -74,12 +74,12 @@ export default function CoreServices({ onNavigate }) {
               onClick={(event) =>
                 onNavigate?.(event, { href: service.href, isRoute: true })
               }
-              className="group flex min-h-[340px] flex-col bg-[#fffdf7] p-8 transition-colors duration-300 hover:bg-[#17372f] sm:p-9"
+              className="group flex min-h-[300px] flex-col bg-[#fffdf7] p-6 transition-colors duration-300 hover:bg-[#17372f] sm:min-h-[340px] sm:p-8 lg:p-9"
             >
               <span className="text-[11px] font-bold text-[#9a8660] transition-colors group-hover:text-[#cbbd9d]">
                 {service.number}
               </span>
-              <h3 className="mt-7 font-serif text-[31px] leading-[1.08] text-[#17372f] transition-colors group-hover:text-[#fffdf7]">
+              <h3 className="mt-7 font-serif text-[28px] leading-[1.08] text-[#17372f] transition-colors group-hover:text-[#fffdf7] sm:text-[31px]">
                 {service.title}
               </h3>
               <p className="mt-4 text-[14.5px] leading-[1.72] text-[#526158] transition-colors group-hover:text-[#d9e1d5]">

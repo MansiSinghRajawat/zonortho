@@ -96,7 +96,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
             <div
               role="navigation"
               aria-label="Browse all service categories"
-              className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:justify-end"
+              className="-mx-1 flex min-w-0 items-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:justify-end"
             >
               {ALL_SERVICES.map((tab) => {
                 const active = tab.id === service.id
@@ -130,7 +130,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
 
               <h1
                 id="service-hero-title"
-                className="mt-5 max-w-[680px] font-serif text-[clamp(38px,5.2vw,62px)] leading-[1.0] tracking-[-0.04em] text-[#17372f]"
+                className="mt-5 max-w-[680px] font-serif text-[clamp(32px,5.2vw,62px)] leading-[1.02] tracking-[-0.04em] text-[#17372f]"
               >
                 {service.headline}
               </h1>
@@ -167,7 +167,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
               </div>
             </div>
 
-            <div className="relative min-h-[340px] overflow-hidden bg-[#dfe4d7] max-[780px]:min-h-[280px]">
+            <div className="relative min-h-[340px] overflow-hidden bg-[#dfe4d7] max-[780px]:min-h-[280px] max-[480px]:min-h-[240px]">
               <img
                 src={service.heroImage}
                 alt={service.heroAlt}
@@ -395,7 +395,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
                   >
-                    <span className="font-serif text-[21px] leading-snug text-[#17372f] sm:text-[23px]">
+                    <span className="font-serif text-[19px] leading-snug text-[#17372f] sm:text-[23px]">
                       {item.q}
                     </span>
                     <span
@@ -413,7 +413,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="m-0 pb-5 pr-8 text-[14px] leading-[1.76]">
+                      <p className="m-0 pb-5 pr-0 text-[14px] leading-[1.76] sm:pr-8">
                         {item.a}
                       </p>
                     </div>

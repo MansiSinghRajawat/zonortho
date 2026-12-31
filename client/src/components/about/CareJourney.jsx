@@ -15,7 +15,7 @@ export default function CareJourney() {
           </span>
           <h2
             id="process-title"
-            className="mt-4 font-serif text-[clamp(38px,5vw,58px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]"
+            className="mt-4 font-serif text-[clamp(32px,5vw,58px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]"
           >
             Simple care.
             <span className="block italic text-[#728168]">Carefully delivered.</span>
@@ -26,7 +26,7 @@ export default function CareJourney() {
           {STEPS.map(([number, title, copy]) => (
             <li
               key={number}
-              className="group bg-[#fffdf7] p-7 transition-colors duration-200 hover:bg-[#f3efe4] sm:p-8"
+              className="group bg-[#fffdf7] p-6 transition-colors duration-200 hover:bg-[#f3efe4] sm:p-8"
             >
               <span className="text-[11px] font-bold text-[#9a8660]">{number}</span>
               <h3 className="mt-7 font-serif text-[28px] text-[#17372f]">{title}</h3>
