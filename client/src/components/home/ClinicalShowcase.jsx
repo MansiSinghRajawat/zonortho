@@ -1,9 +1,9 @@
 import clinicalOrthotics from '../../assets/clinical-orthotics.jpg'
 
-export default function ClinicalShowcase() {
+export default function ClinicalShowcase({ onNavigate }) {
   return (
     <section
-      id="home"
+      
       className="scroll-mt-[74px] bg-[#fffdf7] py-20 sm:py-24 lg:py-28"
       aria-label="About our care"
     >
@@ -16,14 +16,14 @@ export default function ClinicalShowcase() {
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="absolute -right-5 -bottom-5 h-28 w-28 border border-[#17372f]/20 bg-[#cbd1bd] max-[780px]:right-3 max-[780px]:bottom-3" />
+          <div className="absolute -right-5 -bottom-5 h-28 w-28 border border-[#17372f]/20 bg-[#cbd1bd] max-[780px]:right-3 max-[780px]:bottom-3 max-[780px]:h-20 max-[780px]:w-20 max-[480px]:h-14 max-[480px]:w-14" />
         </div>
 
         <div className="lg:pr-10">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
             Care for every step
           </span>
-          <h2 className="mt-5 font-serif text-[clamp(38px,5vw,62px)] leading-[1.02] tracking-[-0.035em] text-[#17372f]">
+          <h2 className="mt-5 font-serif text-[clamp(32px,5vw,62px)] leading-[1.04] tracking-[-0.035em] text-[#17372f]">
             Thoughtful care.
             <span className="block italic text-[#728168]">Built around you.</span>
           </h2>
@@ -48,6 +48,7 @@ export default function ClinicalShowcase() {
 
           <a
             href="/about"
+            onClick={(event) => onNavigate?.(event, { href: '/about', isAbout: true })}
             className="mt-9 inline-flex items-center gap-3 border-b border-[#17372f] pb-2 text-[13px] font-bold text-[#17372f]"
           >
             Learn about our clinic

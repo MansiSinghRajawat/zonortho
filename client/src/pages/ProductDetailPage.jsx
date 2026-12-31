@@ -21,6 +21,32 @@ function CategoryIcon({ code = '' }) {
       </svg>
     )
   }
+  if (code.startsWith('SR-')) {
+    return (
+      <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+        <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+        <path d="M10 10.5V6a2 2 0 0 0-4 0v8a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0" />
+      </svg>
+    )
+  }
+  if (code.startsWith('OS-')) {
+    return (
+      <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3 5 6v6c0 4.5 3 8.2 7 9 4-.8 7-4.5 7-9V6l-7-3Z" />
+        <path d="M12 8.5v7M8.5 12h7" />
+      </svg>
+    )
+  }
+  if (code.startsWith('SO-')) {
+    return (
+      <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="7" width="16" height="12" rx="2" />
+        <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+        <path d="M12 10.5v5M9.5 13h5" />
+      </svg>
+    )
+  }
   return (
     <svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 3h6l-1 6a2 2 0 0 1-2 1.7h0A2 2 0 0 1 10 9Z" />
@@ -49,7 +75,7 @@ export default function ProductDetailPage({ product, relatedProducts = [], onNav
           </nav>
 
           <div className="grid items-stretch gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
-            <div className="relative flex aspect-[4/3] min-h-[340px] items-center justify-center overflow-hidden bg-[#e9eddf] max-[780px]:min-h-[280px]">
+            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#e9eddf] sm:min-h-[340px]">
               {product.image ? (
                 <img
                   src={product.image}
@@ -80,7 +106,7 @@ export default function ProductDetailPage({ product, relatedProducts = [], onNav
               </span>
               <h1
                 id="product-detail-title"
-                className="mt-4 max-w-[680px] font-serif text-[clamp(42px,5vw,66px)] leading-[0.98] tracking-[-0.045em] text-[#17372f]"
+                className="mt-4 max-w-[680px] font-serif text-[clamp(32px,5vw,66px)] leading-[1.0] tracking-[-0.04em] text-[#17372f]"
               >
                 {product.name}
               </h1>
@@ -111,37 +137,37 @@ export default function ProductDetailPage({ product, relatedProducts = [], onNav
 
       <section className="py-16 sm:py-20">
         <div className={`${SHELL} grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-14`}>
-          <div>
+          <div className="min-w-0">
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
               Product overview
             </span>
-            <h2 className="mt-4 font-serif text-[38px] leading-[1.08] text-[#17372f] sm:text-[46px]">
+            <h2 className="mt-4 font-serif text-[clamp(28px,3.8vw,46px)] leading-[1.08] text-[#17372f]">
               Designed around your comfort and mobility.
             </h2>
             <p className="mt-6 max-w-[720px] text-[15.5px] leading-[1.82]">
-              {product.shortDesc} Selection, component choice and final fitting
-              are confirmed after a clinical assessment so the solution matches
-              your body, activity level and daily routine.
+              {product.clinicalNote ||
+                'Selection, component choice and final fitting are confirmed after a clinical assessment so the solution matches your anatomy, activity level and daily routine.'}
             </p>
 
-            <div className="mt-10 grid gap-px overflow-hidden border border-[#17372f]/10 bg-[#17372f]/10 sm:grid-cols-2">
+            <div className="mt-10 grid gap-px overflow-hidden border border-[#17372f]/10 bg-[#17372f]/10 sm:grid-cols-2 lg:grid-cols-3">
               {product.features.map((feature, index) => (
                 <div key={feature} className="bg-[#fffdf7] p-6">
                   <span className="text-[10.5px] font-bold text-[#9a8660]">
                     0{index + 1}
                   </span>
-                  <h3 className="mt-3 font-serif text-[23px] text-[#17372f]">
+                  <h3 className="mt-3 font-serif text-[21px] leading-snug text-[#17372f]">
                     {feature}
                   </h3>
-                  <p className="mt-2 mb-0 text-[13.5px] leading-[1.65]">
-                    Built to support comfort, stable movement and practical everyday use.
-                  </p>
                 </div>
               ))}
             </div>
+
+            <p className="mt-6 border-l-2 border-[#9a8660] pl-4 text-[13px] leading-[1.7] text-[#526158]">
+              <strong className="text-[#17372f]">Clinical note:</strong> Information on this page is for general guidance only. Device type, sizing, and suitability are confirmed during an individual assessment and do not replace advice from your physician or orthopaedic surgeon.
+            </p>
           </div>
 
-          <aside className="h-fit border border-[#17372f]/12 bg-[#f3efe4] p-7">
+          <aside className="h-fit border border-[#17372f]/12 bg-[#f3efe4] p-6 sm:p-7">
             <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#71806a]">
               Ideal for
             </span>

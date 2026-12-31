@@ -7,7 +7,7 @@ export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
             <p className="m-0 text-[11px] font-bold uppercase tracking-[0.18em] text-[#b9c5b2]">
               Zonortho Healthcare
             </p>
-            <h2 className="mt-5 max-w-[620px] font-serif text-[clamp(38px,5vw,60px)] leading-[1.02] tracking-[-0.035em] text-[#fffdf7]">
+            <h2 className="mt-5 max-w-[620px] font-serif text-[clamp(32px,5vw,60px)] leading-[1.04] tracking-[-0.035em] text-[#fffdf7]">
               Move with ease.
               <span className="block italic text-[#b9c5b2]">Live with confidence.</span>
             </h2>
@@ -38,7 +38,15 @@ export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
                   Products
                 </a>
               </li>
-              <li><a href="#faq" className="hover:text-white">Questions</a></li>
+              <li>
+                <a
+                  href="#faq"
+                  onClick={(event) => onNavigate?.(event, { href: '#faq' })}
+                  className="hover:text-white"
+                >
+                  Questions
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -56,6 +64,12 @@ export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
               className="mt-5 inline-block text-[13.5px] font-bold text-[#fffdf7]"
             >
               +91 9424526821
+            </a>
+            <a
+              href="tel:+917240808250"
+              className="mt-2 block text-[13.5px] font-bold text-[#fffdf7]"
+            >
+              +91 724 080 8250
             </a>
           </div>
         </div>

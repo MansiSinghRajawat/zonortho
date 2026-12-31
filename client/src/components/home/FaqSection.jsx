@@ -33,7 +33,7 @@ export default function FaqSection() {
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
             Good to know
           </span>
-          <h2 className="mt-4 font-serif text-[clamp(38px,4.5vw,54px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]">
+          <h2 className="mt-4 font-serif text-[clamp(32px,4.5vw,54px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]">
             Questions before
             <span className="block italic text-[#728168]">your visit</span>
           </h2>
@@ -58,9 +58,9 @@ export default function FaqSection() {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left sm:gap-6 sm:py-6"
                 >
-                  <span className="font-serif text-[21px] text-[#17372f] sm:text-[24px]">
+                  <span className="font-serif text-[19px] leading-snug text-[#17372f] sm:text-[24px]">
                     {item.question}
                   </span>
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#17372f]/20 text-[20px] text-[#17372f]">
@@ -69,7 +69,7 @@ export default function FaqSection() {
                 </button>
                 <div className={isOpen ? 'grid grid-rows-[1fr] pb-6' : 'grid grid-rows-[0fr]'}>
                   <div className="overflow-hidden">
-                    <p className="m-0 max-w-[660px] pr-12 text-[14.5px] leading-[1.75] text-[#526158]">
+                    <p className="m-0 max-w-[660px] pr-2 text-[14.5px] leading-[1.75] text-[#526158] sm:pr-12">
                       {item.answer}
                     </p>
                   </div>

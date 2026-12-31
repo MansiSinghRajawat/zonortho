@@ -1,13 +1,20 @@
 import { useMemo, useState } from 'react'
-import { ALL_PRODUCTS, SERVICES, buildWhatsAppUrl } from '../data/servicesData'
+import {
+  ALL_PRODUCTS,
+  PRODUCT_CATEGORIES,
+  SUPPORT_GROUPS,
+  SURGICAL_GROUPS,
+  buildWhatsAppUrl,
+} from '../data/servicesData'
 import ProductCard from '../components/products/ProductCard'
-import clinicalProsthetics from '../assets/clinical-prosthetics.jpg'
+import productsHeroStudio from '../assets/products-hero-studio.jpg'
 
 const SHELL =
   'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
 
 export default function ProductsPage({ onNavigate }) {
   const [selectedCategory, setSelectedCategory] = useState('all')
+  const [selectedGroup, setSelectedGroup] = useState('all')
   const [query, setQuery] = useState('')
 
   const filteredProducts = useMemo(() => {
@@ -16,20 +23,35 @@ export default function ProductsPage({ onNavigate }) {
       if (selectedCategory !== 'all' && product.serviceId !== selectedCategory) {
         return false
       }
+      if (
+        (selectedCategory === 'orthopedic-supports' ||
+          selectedCategory === 'surgical-orthopedic-products') &&
+        selectedGroup !== 'all' &&
+        product.group !== selectedGroup
+      ) {
+        return false
+      }
       if (!search) return true
       return [
         product.name,
         product.shortDesc,
         product.bestFor,
         product.serviceTitle,
+        product.group || '',
         product.code,
         ...product.features,
       ].some((value) => value.toLowerCase().includes(search))
     })
-  }, [selectedCategory, query])
+  }, [selectedCategory, selectedGroup, query])
+
+  const selectCategory = (id) => {
+    setSelectedCategory(id)
+    setSelectedGroup('all')
+  }
 
   const resetFilters = () => {
     setSelectedCategory('all')
+    setSelectedGroup('all')
     setQuery('')
   }
 
@@ -56,7 +78,7 @@ export default function ProductsPage({ onNavigate }) {
               </span>
               <h1
                 id="products-title"
-                className="mt-5 max-w-[700px] font-serif text-[clamp(48px,6vw,72px)] leading-[0.96] tracking-[-0.055em] text-[#17372f]"
+                className="mt-5 max-w-[700px] font-serif text-[clamp(34px,6vw,72px)] leading-[0.98] tracking-[-0.045em] text-[#17372f]"
               >
                 Products for
                 <span className="block italic text-[#728168]">comfortable movement.</span>
@@ -67,7 +89,9 @@ export default function ProductsPage({ onNavigate }) {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href="https://wa.me/919424526821?text=Hello%20Zonortho%20Healthcare%2C%20I%20need%20help%20choosing%20a%20prosthetic%20or%20orthotic%20product."
+                  href={buildWhatsAppUrl(
+                    'Hello Zonortho Healthcare, I need help choosing a prosthetic or orthotic product.',
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-3 bg-[#17372f] px-6 py-4 text-[13px] font-bold text-[#fffdf7]"
@@ -85,9 +109,9 @@ export default function ProductsPage({ onNavigate }) {
             </div>
             <div className="relative min-h-[390px] overflow-hidden bg-[#dfe4d7] max-[780px]:min-h-[320px]">
               <img
-                src={clinicalProsthetics}
-                alt="Specialist fitting a below-knee prosthetic limb"
-                className="absolute inset-0 h-full w-full object-cover object-[50%_46%]"
+                src={productsHeroStudio}
+                alt="Curated prosthetic foot, ankle-foot orthosis, custom orthopedic insoles, and hinged knee brace arranged on warm stone"
+                className="absolute inset-0 h-full w-full object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#17372f]/65 via-transparent to-transparent" />
               <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 border-t border-white/35 pt-4 text-[#fffdf7]">
@@ -108,9 +132,9 @@ export default function ProductsPage({ onNavigate }) {
 
       <section id="products-catalogue" className="scroll-mt-[82px] py-12 sm:py-16 lg:py-20">
         <div className={`${SHELL}`}>
-          <div className="grid gap-4 border-y border-[#17372f]/12 py-5 lg:grid-cols-[1fr_320px] lg:items-center">
+          <div className="grid min-w-0 gap-4 border-y border-[#17372f]/12 py-5 lg:grid-cols-[1fr_320px] lg:items-center">
             <div
-              className="flex flex-wrap gap-2"
+              className="flex min-w-0 flex-wrap gap-2"
               role="tablist"
               aria-label="Filter products by service"
             >
@@ -118,7 +142,7 @@ export default function ProductsPage({ onNavigate }) {
                 type="button"
                 role="tab"
                 aria-selected={selectedCategory === 'all'}
-                onClick={() => setSelectedCategory('all')}
+                onClick={() => selectCategory('all')}
                 className={`px-4 py-2.5 text-[12.5px] font-bold transition-colors ${
                   selectedCategory === 'all'
                     ? 'bg-[#17372f] text-[#fffdf7]'
@@ -127,22 +151,22 @@ export default function ProductsPage({ onNavigate }) {
               >
                 All ({ALL_PRODUCTS.length})
               </button>
-              {SERVICES.map((service) => {
-                const active = selectedCategory === service.id
+              {PRODUCT_CATEGORIES.map((category) => {
+                const active = selectedCategory === category.id
                 return (
                   <button
-                    key={service.id}
+                    key={category.id}
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setSelectedCategory(service.id)}
+                    onClick={() => selectCategory(category.id)}
                     className={`px-4 py-2.5 text-[12.5px] font-bold transition-colors ${
                       active
                         ? 'bg-[#17372f] text-[#fffdf7]'
                         : 'border border-[#17372f]/12 bg-[#fffdf7] text-[#526158] hover:border-[#17372f]/30'
                     }`}
                   >
-                    {service.shortTitle} ({service.products.length})
+                    {category.shortTitle} ({category.products.length})
                   </button>
                 )
               })}
@@ -174,6 +198,110 @@ export default function ProductsPage({ onNavigate }) {
               />
             </div>
           </div>
+
+          {/* Sub-section filter bar + clinical guidance when Supports & Braces is selected */}
+          {selectedCategory === 'orthopedic-supports' && (
+            <div className="mt-5 space-y-4">
+              <div className="flex flex-wrap gap-2" aria-label="Filter supports by body region">
+                <button
+                  type="button"
+                  onClick={() => setSelectedGroup('all')}
+                  className={`px-3.5 py-2 text-[11.5px] font-bold transition-colors ${
+                    selectedGroup === 'all'
+                      ? 'bg-[#71806a] text-[#fffdf7]'
+                      : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
+                  }`}
+                >
+                  All Sections (20)
+                </button>
+                {SUPPORT_GROUPS.map((groupName) => {
+                  const active = selectedGroup === groupName
+                  const count = ALL_PRODUCTS.filter((p) => p.group === groupName).length
+                  return (
+                    <button
+                      key={groupName}
+                      type="button"
+                      onClick={() => setSelectedGroup(groupName)}
+                      className={`px-3.5 py-2 text-[11.5px] font-bold transition-colors ${
+                        active
+                          ? 'bg-[#71806a] text-[#fffdf7]'
+                          : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
+                      }`}
+                    >
+                      {groupName} ({count})
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="border-l-2 border-[#9a8660] bg-[#f3efe4] px-5 py-4 text-[13px] leading-[1.68] text-[#526158]">
+                <strong className="text-[#17372f]">When ready-made is not enough:</strong>{' '}
+                Structural spinal conditions (scoliosis, vertebral fractures, post-operative stabilisation), moderate-to-severe spasticity, or diabetic foot deformities require individually moulded{' '}
+                <a
+                  href="/services/orthotics"
+                  onClick={(event) => onNavigate?.(event, { href: '/services/orthotics', isRoute: true })}
+                  className="font-bold text-[#17372f] underline underline-offset-4 hover:text-[#71806a]"
+                >
+                  custom orthotics (LSO / TLSO / AFO)
+                </a>{' '}
+                or{' '}
+                <a
+                  href="/services/foot-care"
+                  onClick={(event) => onNavigate?.(event, { href: '/services/foot-care', isRoute: true })}
+                  className="font-bold text-[#17372f] underline underline-offset-4 hover:text-[#71806a]"
+                >
+                  diabetic offloading care
+                </a>
+                .
+              </div>
+            </div>
+          )}
+
+          {/* Sub-section filter bar + honest supply note when Surgical & Orthopedic is selected */}
+          {selectedCategory === 'surgical-orthopedic-products' && (
+            <div className="mt-5 space-y-4">
+              <div className="flex flex-wrap gap-2" aria-label="Filter surgical and orthopedic supplies by availability">
+                <button
+                  type="button"
+                  onClick={() => setSelectedGroup('all')}
+                  className={`px-3.5 py-2 text-[11.5px] font-bold transition-colors ${
+                    selectedGroup === 'all'
+                      ? 'bg-[#71806a] text-[#fffdf7]'
+                      : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
+                  }`}
+                >
+                  All Items (7)
+                </button>
+                {SURGICAL_GROUPS.map((groupName) => {
+                  const active = selectedGroup === groupName
+                  const count = ALL_PRODUCTS.filter(
+                    (p) =>
+                      p.serviceId === 'surgical-orthopedic-products' &&
+                      p.group === groupName,
+                  ).length
+                  return (
+                    <button
+                      key={groupName}
+                      type="button"
+                      onClick={() => setSelectedGroup(groupName)}
+                      className={`px-3.5 py-2 text-[11.5px] font-bold transition-colors ${
+                        active
+                          ? 'bg-[#71806a] text-[#fffdf7]'
+                          : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
+                      }`}
+                    >
+                      {groupName} ({count})
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div className="border-l-2 border-[#9a8660] bg-[#f3efe4] px-5 py-4 text-[13px] leading-[1.68] text-[#526158]">
+                <strong className="text-[#17372f]">Transparent supply policy:</strong>{' '}
+                For items beyond our standard ready-made range (post-surgery, operation theatre, or general consumables), send us the exact item or prescription on WhatsApp. We confirm availability plainly before taking any order.
+              </div>
+            </div>
+          )}
 
           <div className="mt-7 mb-6 flex items-center justify-between gap-4 text-[13px]">
             <span>
@@ -231,12 +359,12 @@ export default function ProductsPage({ onNavigate }) {
             </div>
           )}
 
-          <div className="mt-14 grid items-center gap-6 bg-[#17372f] p-8 text-[#dce4d7] sm:p-10 lg:grid-cols-[1fr_auto]">
+          <div className="mt-14 grid items-center gap-6 bg-[#17372f] p-6 text-[#dce4d7] sm:p-10 lg:grid-cols-[1fr_auto]">
             <div>
               <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#b9c5b2]">
                 Custom requirements
               </span>
-              <h2 className="mt-3 font-serif text-[32px] leading-[1.1] text-[#fffdf7]">
+              <h2 className="mt-3 font-serif text-[clamp(26px,3.2vw,32px)] leading-[1.12] text-[#fffdf7]">
                 Looking for a specific size or component?
               </h2>
               <p className="mt-2 text-[14px]">

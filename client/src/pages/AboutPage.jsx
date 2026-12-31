@@ -55,7 +55,7 @@ export default function AboutPage({ onNavigate }) {
             </span>
             <h1
               id="about-title"
-              className="mt-5 max-w-[620px] font-serif text-[clamp(48px,6vw,78px)] leading-[0.96] tracking-[-0.055em] text-[#17372f]"
+              className="mt-5 max-w-[620px] font-serif text-[clamp(36px,6vw,78px)] leading-[0.98] tracking-[-0.045em] text-[#17372f]"
             >
               Mobility,
               <span className="block italic text-[#728168]">made personal.</span>
@@ -90,7 +90,7 @@ export default function AboutPage({ onNavigate }) {
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="absolute right-5 bottom-5 max-w-[230px] bg-[#fffdf7]/95 px-5 py-4 shadow-[0_16px_40px_rgba(23,55,47,0.12)] backdrop-blur-sm max-[780px]:right-3 max-[780px]:bottom-3">
+            <div className="absolute right-5 bottom-5 max-w-[230px] bg-[#fffdf7]/95 px-5 py-4 shadow-[0_16px_40px_rgba(23,55,47,0.12)] backdrop-blur-sm max-[780px]:right-3 max-[780px]:bottom-3 max-[480px]:left-3 max-[480px]:max-w-none max-[480px]:px-4 max-[480px]:py-3">
               <p className="m-0 text-[10px] font-bold uppercase tracking-[0.16em] text-[#71806a]">
                 Zonortho care
               </p>
@@ -148,7 +148,7 @@ export default function AboutPage({ onNavigate }) {
             </span>
             <h2
               id="story-title"
-              className="mt-5 max-w-[500px] font-serif text-[clamp(38px,4.5vw,58px)] leading-[1.02] tracking-[-0.035em] text-[#17372f]"
+              className="mt-5 max-w-[500px] font-serif text-[clamp(32px,4.5vw,58px)] leading-[1.04] tracking-[-0.035em] text-[#17372f]"
             >
               Care that helps you
               <span className="block italic text-[#728168]">get back to living.</span>
@@ -168,11 +168,11 @@ export default function AboutPage({ onNavigate }) {
 
       <section className="bg-[#17372f] py-20 text-[#dce4d7] max-[780px]:py-14" aria-label="Mission and vision">
         <div className={`${SHELL} grid gap-5 md:grid-cols-2`}>
-          <article className="min-h-[330px] border border-white/12 p-8 sm:p-10">
+          <article className="min-h-[260px] border border-white/12 p-6 sm:min-h-[330px] sm:p-10">
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b9c5b2]">
               Our mission
             </span>
-            <h2 className="mt-5 max-w-[420px] font-serif text-[38px] leading-[1.08] text-[#fffdf7]">
+            <h2 className="mt-5 max-w-[420px] font-serif text-[clamp(28px,4vw,38px)] leading-[1.1] text-[#fffdf7]">
               Restore movement. Preserve dignity.
             </h2>
             <p className="mt-5 max-w-[460px] text-[15px] leading-[1.75]">
@@ -181,18 +181,18 @@ export default function AboutPage({ onNavigate }) {
             </p>
           </article>
 
-          <article className="relative min-h-[330px] overflow-hidden border border-white/12">
+          <article className="relative min-h-[260px] overflow-hidden border border-white/12 sm:min-h-[330px]">
             <img
               src={aboutVisionImg}
               alt="Carbon-fiber prosthetic knee and precision components"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-[#17372f]/95 via-[#17372f]/75 to-[#17372f]/10" />
-            <div className="relative z-10 max-w-[390px] p-8 sm:p-10">
+            <div className="relative z-10 max-w-[390px] p-6 sm:p-10">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#cbd5c5]">
                 Our vision
               </span>
-              <h2 className="mt-5 font-serif text-[38px] leading-[1.08] text-[#fffdf7]">
+              <h2 className="mt-5 font-serif text-[clamp(28px,4vw,38px)] leading-[1.1] text-[#fffdf7]">
                 A trusted standard for mobility care.
               </h2>
               <p className="mt-5 max-w-[360px] text-[15px] leading-[1.75]">
@@ -209,13 +209,13 @@ export default function AboutPage({ onNavigate }) {
       <section className="py-20 max-[780px]:py-14" aria-labelledby="enquiry-title">
         <div className={`${SHELL}`}>
           <div className="grid overflow-hidden border border-[#17372f]/12 bg-[#f3efe4] lg:grid-cols-[0.72fr_1.28fr]">
-            <div className="p-8 sm:p-10 lg:p-12">
+            <div className="p-6 sm:p-10 lg:p-12">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#71806a]">
                 Personal consultation
               </span>
               <h2
                 id="enquiry-title"
-                className="mt-5 max-w-[380px] font-serif text-[clamp(38px,4vw,52px)] leading-[1.02] text-[#17372f]"
+                className="mt-5 max-w-[380px] font-serif text-[clamp(30px,4vw,52px)] leading-[1.04] text-[#17372f]"
               >
                 Let&apos;s find the right solution for you.
               </h2>
@@ -225,7 +225,7 @@ export default function AboutPage({ onNavigate }) {
             </div>
 
             <form
-              className="grid grid-cols-2 gap-4 bg-[#fffdf7] p-8 max-[780px]:grid-cols-1 sm:p-10"
+              className="grid grid-cols-2 gap-4 bg-[#fffdf7] p-6 max-[780px]:grid-cols-1 sm:p-10"
               onSubmit={handleSubmit}
             >
               <label className="flex flex-col gap-2 text-[12px] font-bold text-[#526158]">
@@ -269,6 +269,8 @@ export default function AboutPage({ onNavigate }) {
                   <option value="Prosthetics">Prosthetics</option>
                   <option value="Orthotics">Orthotics</option>
                   <option value="Foot Care">Foot Care</option>
+                  <option value="Silicone Cosmetic Restoration">Silicone Cosmetic Restoration</option>
+                  <option value="Orthopedic Supports & Braces">Orthopedic Supports &amp; Braces</option>
                   <option value="Surgical & Orthopedic Products">Surgical &amp; Orthopedic Products</option>
                   <option value="Clinic or Home-Visit Consultation">Clinic or Home-Visit Consultation</option>
                   <option value="Other Enquiry">Other Enquiry</option>
@@ -311,7 +313,7 @@ export default function AboutPage({ onNavigate }) {
               allowFullScreen
             />
           </div>
-          <aside className="flex flex-col justify-center bg-[#f3efe4] px-8 py-10">
+          <aside className="flex flex-col justify-center bg-[#f3efe4] px-6 py-8 sm:px-8 sm:py-10">
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#71806a]">
               Visit the clinic
             </span>

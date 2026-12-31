@@ -46,6 +46,11 @@ function App() {
     : []
 
   useEffect(() => {
+    // Keep browser history from restoring the previous page's scroll position.
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+
     if (pathname === '/about') {
       document.title = 'About Zonortho Healthcare — Mobility that simply works'
     } else if (pathname === '/products') {
@@ -57,7 +62,13 @@ function App() {
     } else {
       document.title = 'Zonortho Healthcare — Mobility that simply works'
     }
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    // Wait until the new page has been committed before resetting scroll.
+    // Otherwise navigation from a deep section can leave Home on its second section.
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    })
+
+    return () => window.cancelAnimationFrame(frame)
   }, [pathname, activeService, activeProduct])
 
   useEffect(() => {
@@ -110,7 +121,8 @@ function App() {
       window.history.pushState({}, '', '/')
       setPathname('/')
       if (item.scrollToTop) {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        // The pathname effect performs the final reset after Home is rendered.
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
       } else {
         window.setTimeout(() => {
           document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
@@ -118,10 +130,12 @@ function App() {
       }
       return
     }
-    if (typeof item.href === 'string' && item.href.startsWith('#') && pathname !== '/') {
+    if (typeof item.href === 'string' && item.href.startsWith('#')) {
       event.preventDefault()
-      window.history.pushState({}, '', '/')
-      setPathname('/')
+      if (pathname !== '/') {
+        window.history.pushState({}, '', '/')
+        setPathname('/')
+      }
       window.setTimeout(() => {
         document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' })
       }, 0)
@@ -151,12 +165,16 @@ function App() {
           onNavigate={handleNavClick}
         />
       ) : activeService ? (
-        <ServiceDetailPage service={activeService} onNavigate={handleNavClick} />
+        <ServiceDetailPage
+          key={activeService.id}
+          service={activeService}
+          onNavigate={handleNavClick}
+        />
       ) : (
         <main>
           <Hero />
-          <ClinicalShowcase />
-          <CoreServices />
+          <ClinicalShowcase onNavigate={handleNavClick} />
+          <CoreServices onNavigate={handleNavClick} />
           <ReviewSection />
           <FaqSection />
         </main>

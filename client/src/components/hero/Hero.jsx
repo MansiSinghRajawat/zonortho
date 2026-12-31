@@ -3,7 +3,7 @@ import clinicalProsthetics from '../../assets/clinical-prosthetics.jpg'
 export default function Hero() {
   return (
     <section
-      id="top"
+      id="home"
       className="relative overflow-hidden bg-[#f3efe4] pt-[106px] min-[781px]:pt-[118px]"
     >
       <div className="mx-auto grid min-h-[650px] w-[min(1180px,calc(100%-48px))] items-stretch min-[781px]:grid-cols-[0.92fr_1.08fr] max-[780px]:w-[calc(100%-32px)] max-[780px]:min-h-0 max-[780px]:grid-cols-1 max-[780px]:gap-8 max-[780px]:pb-10">
@@ -12,7 +12,7 @@ export default function Hero() {
             Prosthetics · Orthotics · Mobility care
           </span>
 
-          <h1 className="mt-5 max-w-[620px] font-serif text-[clamp(48px,6vw,82px)] leading-[0.96] tracking-[-0.055em] text-[#17372f]">
+          <h1 className="mt-5 max-w-[620px] font-serif text-[clamp(38px,6vw,82px)] leading-[0.98] tracking-[-0.045em] text-[#17372f]">
             A little more
             <span className="block italic text-[#728168]">ease.</span>
             A lot more life.
@@ -48,14 +48,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative min-h-[650px] max-[780px]:min-h-[520px]">
+        <div className="relative min-h-[650px] max-[780px]:min-h-[380px] max-[480px]:min-h-[320px]">
           <img
             src={clinicalProsthetics}
             alt="Specialist fitting a prosthetic limb for a patient"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#17372f]/10 via-transparent to-[#17372f]/5" />
-          <div className="absolute bottom-6 left-6 max-w-[260px] bg-[#fffdf7]/95 px-5 py-4 shadow-[0_16px_40px_rgba(23,55,47,0.12)] backdrop-blur-sm max-[780px]:left-4">
+          <div className="absolute bottom-6 left-6 max-w-[260px] bg-[#fffdf7]/95 px-5 py-4 shadow-[0_16px_40px_rgba(23,55,47,0.12)] backdrop-blur-sm max-[780px]:right-4 max-[780px]:bottom-4 max-[780px]:left-4 max-[780px]:max-w-none max-[480px]:px-4 max-[480px]:py-3">
             <p className="m-0 text-[10px] font-bold uppercase tracking-[0.16em] text-[#71806a]">
               One-to-one care
             </p>

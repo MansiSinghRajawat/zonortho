@@ -92,7 +92,7 @@ export default function ReviewSection() {
             </span>
             <h2
               id="reviews-title"
-              className="mt-4 font-serif text-[clamp(38px,5vw,58px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]"
+              className="mt-4 font-serif text-[clamp(32px,5vw,58px)] leading-[1.05] tracking-[-0.035em] text-[#17372f]"
             >
               Reviews from
               <span className="block italic text-[#728168]">our community</span>
@@ -139,7 +139,7 @@ export default function ReviewSection() {
             {trackReviews.map((review, index) => (
               <article
                 key={`${review.id}-${index}`}
-                className="flex min-h-[280px] w-[min(340px,82vw)] shrink-0 snap-start flex-col border border-[#17372f]/10 bg-[#fffdf7] p-7"
+                className="flex min-h-[260px] w-[min(340px,82vw)] shrink-0 snap-start flex-col border border-[#17372f]/10 bg-[#fffdf7] p-6 sm:min-h-[280px] sm:p-7"
               >
                 <div
                   className="text-[14px] tracking-[0.08em] text-[#9a8660]"
@@ -148,7 +148,7 @@ export default function ReviewSection() {
                   {'★'.repeat(review.rating)}
                   <span className="text-[#17372f]/15">{'★'.repeat(5 - review.rating)}</span>
                 </div>
-                <blockquote className="mt-5 mb-0 flex-1 font-serif text-[22px] leading-[1.35] text-[#17372f]">
+                <blockquote className="mt-5 mb-0 flex-1 font-serif text-[19px] leading-[1.35] text-[#17372f] sm:text-[22px]">
                   “{review.comment}”
                 </blockquote>
                 <div className="mt-6 flex items-center gap-3">

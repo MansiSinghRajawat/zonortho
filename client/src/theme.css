@@ -5,8 +5,10 @@
   --font-sans: "Plus Jakarta Sans", sans-serif;
 }
 
+html,
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: "Plus Jakarta Sans", sans-serif;
   background: #fffdf7;
 }
