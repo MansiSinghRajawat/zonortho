@@ -1,32 +1,30 @@
 import { useMemo, useState } from 'react'
-import {
-  ALL_PRODUCTS,
-  SERVICES,
-  buildWhatsAppUrl,
-} from '../data/servicesData'
+import { ALL_PRODUCTS, SERVICES, buildWhatsAppUrl } from '../data/servicesData'
 import ProductCard from '../components/products/ProductCard'
+import clinicalProsthetics from '../assets/clinical-prosthetics.jpg'
 
-const SHELL = 'mx-auto w-[min(1220px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
+const SHELL =
+  'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
 
 export default function ProductsPage({ onNavigate }) {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [query, setQuery] = useState('')
 
   const filteredProducts = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const search = query.trim().toLowerCase()
     return ALL_PRODUCTS.filter((product) => {
-      const matchesCat =
-        selectedCategory === 'all' || product.serviceId === selectedCategory
-      if (!matchesCat) return false
-      if (!q) return true
-      return (
-        product.name.toLowerCase().includes(q) ||
-        product.shortDesc.toLowerCase().includes(q) ||
-        product.bestFor.toLowerCase().includes(q) ||
-        product.serviceTitle.toLowerCase().includes(q) ||
-        product.code.toLowerCase().includes(q) ||
-        product.features.some((f) => f.toLowerCase().includes(q))
-      )
+      if (selectedCategory !== 'all' && product.serviceId !== selectedCategory) {
+        return false
+      }
+      if (!search) return true
+      return [
+        product.name,
+        product.shortDesc,
+        product.bestFor,
+        product.serviceTitle,
+        product.code,
+        ...product.features,
+      ].some((value) => value.toLowerCase().includes(search))
     })
   }, [selectedCategory, query])
 
@@ -36,52 +34,83 @@ export default function ProductsPage({ onNavigate }) {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8fafc] pt-[84px] text-slate-700 max-[780px]:pt-[66px]">
-      {/* Clean Editorial Header */}
-      <section className="relative border-b border-slate-200/80 bg-[linear-gradient(180deg,#f3f7ff_0%,#ffffff_100%)] py-12 sm:py-16">
-        <div
-          className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(29,95,214,0.09)_0%,transparent_70%)] blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className={`${SHELL} relative z-10`}>
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-[12.5px] font-medium text-slate-500">
+    <main className="min-h-screen overflow-hidden bg-[#fffdf7] pt-[82px] text-[#526158] max-[780px]:pt-[72px]">
+      <section className="bg-[#f3efe4] py-12 sm:py-16 lg:py-20" aria-labelledby="products-title">
+        <div className={`${SHELL}`}>
+          <nav aria-label="Breadcrumb" className="mb-7 flex items-center gap-3 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#71806a]">
             <a
               href="/"
-              onClick={(e) => onNavigate(e, { isHome: true, scrollToTop: true })}
-              className="transition-colors hover:text-[#1d5fd6]"
+              onClick={(event) => onNavigate?.(event, { isHome: true, scrollToTop: true })}
+              className="hover:text-[#17372f]"
             >
               Home
             </a>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <span className="font-semibold text-[#1d5fd6]">Products</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-[#17372f]">Products</span>
           </nav>
 
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#1d5fd6]/15 bg-[#eef4ff] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#1d5fd6]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-              Complete Catalogue · {ALL_PRODUCTS.length} Solutions
-            </span>
-            <h1 className="mt-4 text-[clamp(30px,4.4vw,50px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0f172a]">
-              All prosthetic, orthotic &amp;{' '}
-              <span className="text-[#1d5fd6]">footcare products</span>
-            </h1>
-            <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.72] text-slate-600">
-              Browse every clinical solution across all four Zonortho
-              specialties. Filter by category or search by product name, then
-              enquire directly on WhatsApp for fitting and availability.
-            </p>
+          <div className="grid items-stretch gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#71806a]">
+                Prosthetic &amp; orthotic supplies
+              </span>
+              <h1
+                id="products-title"
+                className="mt-5 max-w-[700px] font-serif text-[clamp(48px,6vw,72px)] leading-[0.96] tracking-[-0.055em] text-[#17372f]"
+              >
+                Products for
+                <span className="block italic text-[#728168]">comfortable movement.</span>
+              </h1>
+              <p className="mt-6 max-w-[540px] text-[16px] leading-[1.75]">
+                Explore clinical-grade prosthetic, orthotic and footcare solutions
+                for your needs. Availability and fitting are confirmed individually.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href="https://wa.me/919424526821?text=Hello%20Zonortho%20Healthcare%2C%20I%20need%20help%20choosing%20a%20prosthetic%20or%20orthotic%20product."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-3 bg-[#17372f] px-6 py-4 text-[13px] font-bold text-[#fffdf7]"
+                >
+                  Ask for guidance
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href="#products-catalogue"
+                  className="inline-flex items-center border-b border-[#17372f] px-2 py-4 text-[13px] font-bold text-[#17372f]"
+                >
+                  View catalogue
+                </a>
+              </div>
+            </div>
+            <div className="relative min-h-[390px] overflow-hidden bg-[#dfe4d7] max-[780px]:min-h-[320px]">
+              <img
+                src={clinicalProsthetics}
+                alt="Specialist fitting a below-knee prosthetic limb"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_46%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#17372f]/65 via-transparent to-transparent" />
+              <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 border-t border-white/35 pt-4 text-[#fffdf7]">
+                <div>
+                  <p className="m-0 text-[10px] font-bold uppercase tracking-[0.16em] text-[#dfe5d8]">
+                    Individual care
+                  </p>
+                  <p className="mt-1 m-0 font-serif text-[21px]">
+                    Fitted around your life.
+                  </p>
+                </div>
+                <span className="text-[11px] font-bold">{ALL_PRODUCTS.length} options</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Filter & Search Toolbar */}
-      <section className="py-8 sm:py-10">
-        <div className={SHELL}>
-          <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.04)] lg:flex-row lg:items-center lg:justify-between lg:p-5">
-            {/* Category Pills */}
+      <section id="products-catalogue" className="scroll-mt-[82px] py-12 sm:py-16 lg:py-20">
+        <div className={`${SHELL}`}>
+          <div className="grid gap-4 border-y border-[#17372f]/12 py-5 lg:grid-cols-[1fr_320px] lg:items-center">
             <div
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap gap-2"
               role="tablist"
               aria-label="Filter products by service"
             >
@@ -90,44 +119,36 @@ export default function ProductsPage({ onNavigate }) {
                 role="tab"
                 aria-selected={selectedCategory === 'all'}
                 onClick={() => setSelectedCategory('all')}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-[12.5px] font-semibold transition-colors ${
+                className={`px-4 py-2.5 text-[12.5px] font-bold transition-colors ${
                   selectedCategory === 'all'
-                    ? 'border-[#0f172a] bg-[#0f172a] text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-[#0f172a]'
+                    ? 'bg-[#17372f] text-[#fffdf7]'
+                    : 'border border-[#17372f]/12 bg-[#fffdf7] text-[#526158] hover:border-[#17372f]/30'
                 }`}
               >
                 All ({ALL_PRODUCTS.length})
               </button>
-
-              {SERVICES.map((s) => {
-                const isActive = selectedCategory === s.id
+              {SERVICES.map((service) => {
+                const active = selectedCategory === service.id
                 return (
                   <button
-                    key={s.id}
+                    key={service.id}
                     type="button"
                     role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedCategory(s.id)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-[12.5px] font-semibold transition-colors ${
-                      isActive
-                        ? 'border-[#1d5fd6] bg-[#1d5fd6] text-white'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-[#0f172a]'
+                    aria-selected={active}
+                    onClick={() => setSelectedCategory(service.id)}
+                    className={`px-4 py-2.5 text-[12.5px] font-bold transition-colors ${
+                      active
+                        ? 'bg-[#17372f] text-[#fffdf7]'
+                        : 'border border-[#17372f]/12 bg-[#fffdf7] text-[#526158] hover:border-[#17372f]/30'
                     }`}
                   >
-                    <span
-                      className={`h-2 w-2 rounded-full ${isActive ? 'bg-white' : s.dotClass}`}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {s.shortTitle} ({s.products.length})
-                    </span>
+                    {service.shortTitle} ({service.products.length})
                   </button>
                 )
               })}
             </div>
 
-            {/* Search Input */}
-            <div className="relative w-full lg:w-[290px]">
+            <div className="relative">
               <svg
                 viewBox="0 0 24 24"
                 width="16"
@@ -137,7 +158,7 @@ export default function ProductsPage({ onNavigate }) {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#71806a]"
                 aria-hidden="true"
               >
                 <circle cx="11" cy="11" r="8" />
@@ -146,34 +167,32 @@ export default function ProductsPage({ onNavigate }) {
               <input
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search AFO, silicone, insoles..."
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search products"
                 aria-label="Search products"
-                className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pr-4 pl-10 text-[13.5px] text-[#0f172a] outline-none transition-[border-color,background-color,box-shadow] placeholder:text-slate-400 focus:border-[#1d5fd6] focus:bg-white focus:[box-shadow:0_0_0_3px_rgba(29,95,214,0.1)]"
+                className="h-12 w-full border border-[#17372f]/15 bg-[#fffdf7] pr-4 pl-11 text-[13.5px] text-[#17372f] outline-none placeholder:text-[#526158]/55 focus:border-[#17372f] focus:ring-2 focus:ring-[#17372f]/10"
               />
             </div>
           </div>
 
-          {/* Result Summary */}
-          <div className="mt-6 mb-6 flex flex-wrap items-center justify-between gap-2 text-[13px] text-slate-500">
+          <div className="mt-7 mb-6 flex items-center justify-between gap-4 text-[13px]">
             <span>
-              Showing <strong className="text-[#0f172a]">{filteredProducts.length}</strong>{' '}
+              Showing <strong className="text-[#17372f]">{filteredProducts.length}</strong>{' '}
               {filteredProducts.length === 1 ? 'product' : 'products'}
             </span>
-            {(selectedCategory !== 'all' || query.trim() !== '') && (
+            {(selectedCategory !== 'all' || query.trim()) && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="cursor-pointer font-semibold text-[#1d5fd6] hover:text-[#0f172a]"
+                className="border-b border-[#17372f] pb-1 font-bold text-[#17372f]"
               >
                 Reset filters
               </button>
             )}
           </div>
 
-          {/* Product Cards Grid */}
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+          {filteredProducts.length ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.code}
@@ -183,18 +202,18 @@ export default function ProductsPage({ onNavigate }) {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-slate-200 bg-white px-6 py-16 text-center">
-              <p className="text-[18px] font-bold text-[#0f172a]">
+            <div className="border border-[#17372f]/12 bg-[#f3efe4] px-6 py-16 text-center">
+              <h2 className="font-serif text-[32px] text-[#17372f]">
                 No matching products found
+              </h2>
+              <p className="mt-2 text-[14px]">
+                Try another search term or ask our team about a custom requirement.
               </p>
-              <p className="mt-2 text-[14px] text-slate-600">
-                Try another search term, or message us directly on WhatsApp for custom requirements.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="cursor-pointer rounded-full border border-slate-300 bg-white px-5 py-2.5 text-[13px] font-semibold text-[#0f172a] hover:border-[#1d5fd6] hover:text-[#1d5fd6]"
+                  className="border border-[#17372f]/20 bg-[#fffdf7] px-5 py-3 text-[13px] font-bold text-[#17372f]"
                 >
                   Show all products
                 </button>
@@ -204,23 +223,24 @@ export default function ProductsPage({ onNavigate }) {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1d5fd6] px-5 py-2.5 text-[13px] font-bold text-white hover:bg-[#0f172a]"
+                  className="bg-[#17372f] px-5 py-3 text-[13px] font-bold text-[#fffdf7]"
                 >
-                  <span>Ask on WhatsApp</span>
-                  <span aria-hidden="true">→</span>
+                  Ask on WhatsApp
                 </a>
               </div>
             </div>
           )}
 
-          {/* Bottom Custom Enquiry Band */}
-          <div className="mt-14 flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#0f172a] px-7 py-8 text-white sm:flex-row sm:items-center sm:px-10">
+          <div className="mt-14 grid items-center gap-6 bg-[#17372f] p-8 text-[#dce4d7] sm:p-10 lg:grid-cols-[1fr_auto]">
             <div>
-              <h2 className="m-0 text-[20px] font-bold sm:text-[22px]">
-                Looking for a custom size or specific component?
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#b9c5b2]">
+                Custom requirements
+              </span>
+              <h2 className="mt-3 font-serif text-[32px] leading-[1.1] text-[#fffdf7]">
+                Looking for a specific size or component?
               </h2>
-              <p className="mt-1 mb-0 text-[14px] text-white/70">
-                Share a photo or prescription on WhatsApp and our team will guide you promptly.
+              <p className="mt-2 text-[14px]">
+                Share a photo or prescription and our team will guide you promptly.
               </p>
             </div>
             <a
@@ -229,9 +249,9 @@ export default function ProductsPage({ onNavigate }) {
               )}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-[13.5px] font-bold text-[#0f172a] transition-colors hover:bg-[#eef4ff]"
+              className="inline-flex items-center justify-center gap-3 bg-[#fffdf7] px-6 py-4 text-[13px] font-bold text-[#17372f]"
             >
-              <span>Message on WhatsApp</span>
+              Message on WhatsApp
               <span aria-hidden="true">→</span>
             </a>
           </div>
