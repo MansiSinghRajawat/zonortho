@@ -1,9 +1,9 @@
 import clinicalOrthotics from '../../assets/clinical-orthotics.jpg'
 
-export default function ClinicalShowcase() {
+export default function ClinicalShowcase({ onNavigate }) {
   return (
     <section
-      id="home"
+      
       className="scroll-mt-[74px] bg-[#fffdf7] py-20 sm:py-24 lg:py-28"
       aria-label="About our care"
     >
@@ -48,6 +48,7 @@ export default function ClinicalShowcase() {
 
           <a
             href="/about"
+            onClick={(event) => onNavigate?.(event, { href: '/about', isAbout: true })}
             className="mt-9 inline-flex items-center gap-3 border-b border-[#17372f] pb-2 text-[13px] font-bold text-[#17372f]"
           >
             Learn about our clinic

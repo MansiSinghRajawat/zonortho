@@ -18,6 +18,32 @@ function CategoryIcon({ code = '' }) {
       </svg>
     )
   }
+  if (code.startsWith('SR-')) {
+    return (
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M18 11V6a2 2 0 0 0-4 0v5" />
+        <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+        <path d="M10 10.5V6a2 2 0 0 0-4 0v8a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0" />
+      </svg>
+    )
+  }
+  if (code.startsWith('OS-')) {
+    return (
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3 5 6v6c0 4.5 3 8.2 7 9 4-.8 7-4.5 7-9V6l-7-3Z" />
+        <path d="M12 8.5v7M8.5 12h7" />
+      </svg>
+    )
+  }
+  if (code.startsWith('SO-')) {
+    return (
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="7" width="16" height="12" rx="2" />
+        <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+        <path d="M12 10.5v5M9.5 13h5" />
+      </svg>
+    )
+  }
   return (
     <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 3h6l-1 6a2 2 0 0 1-2 1.7h0A2 2 0 0 1 10 9Z" />
@@ -77,7 +103,7 @@ export default function ProductCard({ product, onNavigate }) {
         <span className="absolute top-3 right-3 bg-[#fffdf7]/95 px-2.5 py-1 text-[10.5px] font-bold tracking-[0.08em] text-[#17372f]">
           {product.code}
         </span>
-        {product.servicePath && onNavigate && (
+        {product.servicePath && onNavigate ? (
           <button
             type="button"
             onClick={(event) =>
@@ -87,6 +113,10 @@ export default function ProductCard({ product, onNavigate }) {
           >
             {product.serviceTitle}
           </button>
+        ) : (
+          <span className="absolute top-3 left-3 bg-[#17372f] px-2.5 py-1.5 text-[10.5px] font-bold text-[#fffdf7]">
+            {product.group || product.serviceTitle}
+          </span>
         )}
       </div>
 

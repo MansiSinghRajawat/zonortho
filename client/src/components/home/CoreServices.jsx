@@ -2,24 +2,48 @@ const SERVICES = [
   {
     number: '01',
     title: 'Prosthetics',
-    copy: 'Custom lower-limb, upper-limb and cosmetic solutions for natural movement and everyday comfort.',
-    items: ['Below & above knee', 'Artificial hands', 'Sports & cosmetic'],
+    href: '/services/prosthetics',
+    copy: 'Custom lower-limb, upper-limb and active solutions for balanced movement and everyday comfort.',
+    items: ['Below & above knee', 'Artificial hands', 'Sports running blades'],
   },
   {
     number: '02',
     title: 'Orthotics',
+    href: '/services/orthotics',
     copy: 'Custom braces and supports that improve alignment, stability and confidence while walking.',
-    items: ['AFO & KAFO braces', 'Knee & spinal braces', 'Custom splints'],
+    items: ['AFO & KAFO braces', 'Knee & spinal braces', 'Wrist & hand splints'],
   },
   {
     number: '03',
     title: 'Foot & diabetic care',
+    href: '/services/foot-care',
     copy: 'Pressure-relieving insoles and footcare support for comfort, protection and healthier movement.',
-    items: ['Custom insoles', 'Diabetic footcare', 'Plantar fasciitis'],
+    items: ['Custom insoles', 'Diabetic offloading', 'Plantar fasciitis'],
+  },
+  {
+    number: '04',
+    title: 'Silicone restoration',
+    href: '/services/silicone-restoration',
+    copy: 'Lifelike medical-grade silicone restorations colour-matched to your natural skin tone for everyday confidence.',
+    items: ['Fingers & partial hands', 'Partial feet & toes', 'Cosmetic gloves & ears'],
+  },
+  {
+    number: '05',
+    title: 'Supports & braces',
+    href: '/services/orthopedic-supports',
+    copy: 'Ready-made joint braces, belts, collars, splints and height-fitted mobility aids sized to measurement.',
+    items: ['Knee, spine & neck supports', 'Elbow, wrist & ankle braces', 'Crutches, walkers & rollators'],
+  },
+  {
+    number: '06',
+    title: 'Surgical & orthopedic',
+    href: '/services/surgical-orthopedic-products',
+    copy: 'Prosthetic liners, stump socks, rehab tools and enquiry-based surgical or post-surgery supplies.',
+    items: ['Liners & stump socks', 'Rehab & physio items', 'Post-op & surgical enquiries'],
   },
 ]
 
-export default function CoreServices() {
+export default function CoreServices({ onNavigate }) {
   return (
     <section
       id="services"
@@ -42,33 +66,41 @@ export default function CoreServices() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-px overflow-hidden border border-[#17372f]/10 bg-[#17372f]/10 lg:grid-cols-3">
+        <div className="mt-12 grid gap-px overflow-hidden border border-[#17372f]/10 bg-[#17372f]/10 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => (
-            <article
+            <a
               key={service.number}
-              className="group min-h-[390px] bg-[#fffdf7] p-8 transition-colors duration-300 hover:bg-[#17372f] sm:p-9"
+              href={service.href}
+              onClick={(event) =>
+                onNavigate?.(event, { href: service.href, isRoute: true })
+              }
+              className="group flex min-h-[340px] flex-col bg-[#fffdf7] p-8 transition-colors duration-300 hover:bg-[#17372f] sm:p-9"
             >
               <span className="text-[11px] font-bold text-[#9a8660] transition-colors group-hover:text-[#cbbd9d]">
                 {service.number}
               </span>
-              <h3 className="mt-8 font-serif text-[32px] leading-none text-[#17372f] transition-colors group-hover:text-[#fffdf7]">
+              <h3 className="mt-7 font-serif text-[31px] leading-[1.08] text-[#17372f] transition-colors group-hover:text-[#fffdf7]">
                 {service.title}
               </h3>
-              <p className="mt-5 text-[14.5px] leading-[1.72] text-[#526158] transition-colors group-hover:text-[#d9e1d5]">
+              <p className="mt-4 text-[14.5px] leading-[1.72] text-[#526158] transition-colors group-hover:text-[#d9e1d5]">
                 {service.copy}
               </p>
-              <ul className="mt-8 list-none border-t border-[#17372f]/10 p-0 pt-5 transition-colors group-hover:border-white/15">
+              <ul className="mt-auto list-none border-t border-[#17372f]/10 p-0 pt-5 transition-colors group-hover:border-white/15">
                 {service.items.map((item) => (
                   <li
                     key={item}
-                    className="mt-2 flex items-center gap-2 text-[13px] font-semibold text-[#526158] transition-colors group-hover:text-[#fffdf7]"
+                    className="mt-2 first:mt-0 flex items-center gap-2 text-[13px] font-semibold text-[#526158] transition-colors group-hover:text-[#fffdf7]"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#9a8660]" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9a8660]" />
                     {item}
                   </li>
                 ))}
               </ul>
-            </article>
+              <span className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#17372f] transition-[color,transform] group-hover:translate-x-1 group-hover:text-[#fffdf7]">
+                Explore details
+                <span aria-hidden="true">→</span>
+              </span>
+            </a>
           ))}
         </div>
 

@@ -1,237 +1,358 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
+  ALL_PRODUCTS,
+  ALL_SERVICES,
   DISPLAY_PHONE,
-  SERVICES,
   buildWhatsAppUrl,
 } from '../data/servicesData'
 import ProductCard from '../components/products/ProductCard'
 
-const SHELL = 'mx-auto w-[min(1220px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
+const SHELL =
+  'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
 
-const MINI_STEPS = [
-  { num: '01', title: 'Assessment', desc: 'Clinical evaluation of anatomy, comfort, and daily mobility goals.' },
-  { num: '02', title: 'Measurement', desc: 'Accurate casting, tracing, and component selection tailored to you.' },
-  { num: '03', title: 'Trial Fitting', desc: 'Hands-on alignment check for stability, balance, and natural stride.' },
-  { num: '04', title: 'Follow-Up', desc: 'Ongoing comfort tuning, liners, maintenance, and clinic/home support.' },
+const CARE_STEPS = [
+  {
+    num: '01',
+    title: 'Assessment',
+    desc: 'One-on-one clinical evaluation of anatomy, comfort, and daily mobility goals.',
+  },
+  {
+    num: '02',
+    title: 'Measurement',
+    desc: 'Accurate sizing, casting, or tracing matched to the right device or component.',
+  },
+  {
+    num: '03',
+    title: 'Trial Fitting',
+    desc: 'Hands-on alignment and height setup for balance, comfort, and safer movement.',
+  },
+  {
+    num: '04',
+    title: 'Follow-Up',
+    desc: 'Ongoing tuning, consumables, care guidance, and clinic or home-visit support.',
+  },
 ]
 
 export default function ServiceDetailPage({ service, onNavigate }) {
+  const [selectedGroup, setSelectedGroup] = useState('all')
   const [openFaq, setOpenFaq] = useState(0)
 
-  const waAssessUrl = buildWhatsAppUrl(
-    `Hello Zonortho Healthcare, I would like to book an assessment for ${service.title}.`,
+  const filteredProducts = useMemo(() => {
+    if (!service.groups || selectedGroup === 'all') return service.products
+    return service.products.filter((product) => product.group === selectedGroup)
+  }, [service, selectedGroup])
+
+  const otherServices = useMemo(
+    () => ALL_SERVICES.filter((item) => item.id !== service.id),
+    [service.id],
   )
 
-  const otherServices = SERVICES.filter((s) => s.id !== service.id)
+  const waAssessUrl = buildWhatsAppUrl(
+    `Hello Zonortho Healthcare, I would like guidance and assessment for ${service.title}.`,
+  )
+
+  const scrollToItems = (event) => {
+    event.preventDefault()
+    document.getElementById('service-products')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8fafc] pt-[84px] text-slate-700 max-[780px]:pt-[66px]">
-      {/* Split Editorial Hero */}
-      <section className="relative border-b border-slate-200/80 bg-[linear-gradient(180deg,#f3f7ff_0%,#ffffff_100%)] py-12 sm:py-16 lg:py-20">
-        <div
-          className="pointer-events-none absolute -top-24 right-0 h-[380px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(29,95,214,0.08)_0%,transparent_70%)] blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className={`${SHELL} relative z-10`}>
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-[12.5px] font-medium text-slate-500">
-            <a
-              href="/"
-              onClick={(e) => onNavigate(e, { isHome: true, scrollToTop: true })}
-              className="transition-colors hover:text-[#1d5fd6]"
+    <main className="min-h-screen overflow-hidden bg-[#fffdf7] pt-[82px] text-[#526158] max-[780px]:pt-[72px]">
+      {/* Warm Editorial Hero */}
+      <section
+        className="bg-[#f3efe4] py-10 sm:py-14 lg:py-16"
+        aria-labelledby="service-hero-title"
+      >
+        <div className={SHELL}>
+          {/* Top Breadcrumb + 6-Category Switcher */}
+          <div className="mb-8 flex flex-col gap-4 border-b border-[#17372f]/12 pb-5 lg:flex-row lg:items-center lg:justify-between">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2.5 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#71806a]"
             >
-              Home
-            </a>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <a
-              href="/products"
-              onClick={(e) => onNavigate(e, { href: '/products', isRoute: true })}
-              className="transition-colors hover:text-[#1d5fd6]"
-            >
-              Services
-            </a>
-            <span className="text-slate-300" aria-hidden="true">/</span>
-            <span className={`font-semibold ${service.textAccentClass}`}>
-              {service.title}
-            </span>
-          </nav>
-
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left copy */}
-            <div className="lg:col-span-7">
-              <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] ${service.badgeClass}`}
+              <a
+                href="/"
+                onClick={(event) =>
+                  onNavigate?.(event, { isHome: true, scrollToTop: true })
+                }
+                className="hover:text-[#17372f]"
               >
-                <span className={`h-2 w-2 rounded-full ${service.dotClass}`} aria-hidden="true" />
-                Specialty {service.index} · {service.eyebrow}
+                Home
+              </a>
+              <span aria-hidden="true">/</span>
+              <a
+                href="/products"
+                onClick={(event) =>
+                  onNavigate?.(event, { href: '/products', isRoute: true })
+                }
+                className="hover:text-[#17372f]"
+              >
+                Services
+              </a>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#17372f]">{service.shortTitle}</span>
+            </nav>
+
+            <div
+              role="navigation"
+              aria-label="Browse all service categories"
+              className="-mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:justify-end"
+            >
+              {ALL_SERVICES.map((tab) => {
+                const active = tab.id === service.id
+                return (
+                  <a
+                    key={tab.id}
+                    href={tab.path}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={(event) =>
+                      onNavigate?.(event, { href: tab.path, isRoute: true })
+                    }
+                    className={`shrink-0 px-3 py-1.5 text-[11.5px] font-bold whitespace-nowrap transition-colors ${
+                      active
+                        ? 'bg-[#17372f] text-[#fffdf7]'
+                        : 'border border-[#17372f]/12 bg-[#fffdf7] text-[#526158] hover:border-[#17372f]/35 hover:text-[#17372f]'
+                    }`}
+                  >
+                    {tab.shortTitle}
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Editorial Split Grid */}
+          <div className="grid items-stretch gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+            <div className="flex flex-col justify-center">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#71806a]">
+                Category {service.index} · {service.eyebrow}
               </span>
 
-              <h1 className="mt-5 text-[clamp(32px,4.6vw,54px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0f172a]">
+              <h1
+                id="service-hero-title"
+                className="mt-5 max-w-[680px] font-serif text-[clamp(38px,5.2vw,62px)] leading-[1.0] tracking-[-0.04em] text-[#17372f]"
+              >
                 {service.headline}
               </h1>
 
-              <p className="mt-5 max-w-2xl text-[15.5px] leading-[1.75] text-slate-600 sm:text-[16.5px]">
+              <p className="mt-6 max-w-[560px] text-[15.5px] leading-[1.78] sm:text-[16px]">
                 {service.description}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href={waAssessUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[13.5px] font-bold text-white transition-[transform,background-color] duration-150 hover:-translate-y-0.5 ${service.buttonClass}`}
+                  className="inline-flex items-center gap-3 bg-[#17372f] px-6 py-4 text-[13px] font-bold text-[#fffdf7] transition-colors hover:bg-[#2d5146]"
                 >
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                    <path d="M12.04 2a9.94 9.94 0 0 0-8.46 15.17L2 22l4.97-1.53A9.94 9.94 0 1 0 12.04 2zm5.8 14.07c-.24.68-1.4 1.3-1.93 1.37-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.82 2.02.89 2.17.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z" />
-                  </svg>
-                  <span>Book Assessment</span>
-                </a>
-
-                <a
-                  href={`tel:+919424526821`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-[13.5px] font-semibold text-[#0f172a] transition-colors hover:border-[#1d5fd6] hover:text-[#1d5fd6]"
-                >
-                  <span>Call {DISPLAY_PHONE}</span>
-                </a>
-
-                <a
-                  href="/products"
-                  onClick={(e) => onNavigate(e, { href: '/products', isRoute: true })}
-                  className="inline-flex items-center justify-center gap-1.5 px-2 py-2 text-[13.5px] font-semibold text-slate-600 transition-colors hover:text-[#1d5fd6]"
-                >
-                  <span>All products</span>
+                  <span>Book assessment</span>
                   <span aria-hidden="true">→</span>
+                </a>
+
+                <a
+                  href="tel:+919424526821"
+                  className="inline-flex items-center border border-[#17372f]/20 bg-[#fffdf7] px-5 py-4 text-[13px] font-bold text-[#17372f] transition-colors hover:border-[#17372f]"
+                >
+                  Call {DISPLAY_PHONE}
+                </a>
+
+                <a
+                  href="#service-products"
+                  onClick={scrollToItems}
+                  className="inline-flex items-center border-b border-[#17372f] px-1 py-2 text-[13px] font-bold text-[#17372f]"
+                >
+                  View {service.products.length} items ↓
                 </a>
               </div>
             </div>
 
-            {/* Right visual card */}
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-[440px] overflow-hidden rounded-[26px] border-4 border-white bg-slate-900 shadow-[0_26px_64px_rgba(15,23,42,0.14)] lg:mr-0 lg:ml-auto">
-                <div className={`${service.heroAspect} w-full overflow-hidden`}>
-                  <img
-                    src={service.heroImage}
-                    alt={service.heroAlt}
-                    className="block h-full w-full object-cover object-center"
-                  />
+            <div className="relative min-h-[340px] overflow-hidden bg-[#dfe4d7] max-[780px]:min-h-[280px]">
+              <img
+                src={service.heroImage}
+                alt={service.heroAlt}
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#17372f]/72 via-[#17372f]/10 to-transparent"
+                aria-hidden="true"
+              />
+              <div className="absolute right-5 bottom-5 left-5 flex items-end justify-between gap-4 border-t border-white/35 pt-4 text-[#fffdf7]">
+                <div>
+                  <p className="m-0 text-[10px] font-bold uppercase tracking-[0.16em] text-[#dfe5d8]">
+                    Zonortho Healthcare
+                  </p>
+                  <p className="mt-1 m-0 font-serif text-[22px] leading-tight">
+                    {service.title}
+                  </p>
                 </div>
-                <div className="flex items-center justify-between border-t border-slate-100 bg-white px-5 py-3.5">
-                  <div>
-                    <span className={`block text-[10px] font-bold uppercase tracking-[0.14em] ${service.textAccentClass}`}>
-                      Zonortho Healthcare
-                    </span>
-                    <span className="block text-[14px] font-bold text-[#0f172a]">
-                      {service.products.length} Specialised Solutions
-                    </span>
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700">
-                    Clinic &amp; Home Care
-                  </span>
-                </div>
+                <span className="shrink-0 text-[11px] font-bold">
+                  {service.products.length}{' '}
+                  {service.products.length === 1 ? 'option' : 'options'}
+                </span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits Strip */}
-      <section className="border-b border-slate-200/80 bg-white py-12">
-        <div className={`${SHELL} grid grid-cols-1 gap-5 md:grid-cols-3`}>
-          {service.benefits.map((b, idx) => (
-            <div
-              key={b.title}
-              className={`rounded-2xl border p-6 ${service.softCardClass}`}
-            >
-              <span className={`font-mono text-[11px] font-bold tracking-[0.12em] ${service.textAccentClass}`}>
-                0{idx + 1}
+      {/* 3-Column Clinical Benefits Strip */}
+      <section className="border-b border-[#17372f]/10 bg-[#fffdf7] py-12 sm:py-14">
+        <div
+          className={`${SHELL} grid gap-px overflow-hidden border border-[#17372f]/10 bg-[#17372f]/10 md:grid-cols-3`}
+        >
+          {service.benefits.map((benefit, index) => (
+            <div key={benefit.title} className="bg-[#fffdf7] p-7">
+              <span className="text-[11px] font-bold tracking-[0.12em] text-[#9a8660]">
+                0{index + 1}
               </span>
-              <h2 className="mt-2.5 text-[18px] font-bold text-[#0f172a]">
-                {b.title}
+              <h2 className="mt-3 font-serif text-[24px] leading-snug text-[#17372f]">
+                {benefit.title}
               </h2>
-              <p className="mt-2 mb-0 text-[13.5px] leading-[1.65] text-slate-600">
-                {b.copy}
+              <p className="mt-2.5 mb-0 text-[13.5px] leading-[1.7]">
+                {benefit.copy}
               </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 6 Specific Products Grid */}
-      <section className="py-16 sm:py-20" aria-labelledby="service-products-title">
+      {/* Category Products Catalogue */}
+      <section
+        id="service-products"
+        className="scroll-mt-[82px] py-14 sm:py-18 lg:py-20"
+        aria-labelledby="service-products-title"
+      >
         <div className={SHELL}>
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${service.textAccentClass}`}>
-                {service.shortTitle} Catalogue
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
+                {service.shortTitle} catalogue
               </span>
               <h2
                 id="service-products-title"
-                className="mt-2 text-[clamp(26px,3.4vw,38px)] font-bold leading-[1.14] tracking-[-0.025em] text-[#0f172a]"
+                className="mt-2.5 font-serif text-[clamp(30px,3.8vw,46px)] leading-[1.06] tracking-[-0.03em] text-[#17372f]"
               >
-                {service.shortTitle} solutions &amp; products
+                {service.title}
               </h2>
             </div>
 
             <a
               href="/products"
-              onClick={(e) => onNavigate(e, { href: '/products', isRoute: true })}
-              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-[13px] font-semibold text-[#0f172a] shadow-sm transition-colors hover:border-[#1d5fd6]/40 hover:text-[#1d5fd6]"
+              onClick={(event) =>
+                onNavigate?.(event, { href: '/products', isRoute: true })
+              }
+              className="inline-flex w-fit items-center gap-2 border-b border-[#17372f] pb-1.5 text-[13px] font-bold text-[#17372f]"
             >
-              <span>Browse all products</span>
+              <span>Browse all {ALL_PRODUCTS.length} products</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {service.products.map((product) => (
+          {/* Optional Sub-Group Filters (Supports & Braces / Surgical & Orthopedic) */}
+          {service.groups && service.groups.length > 0 && (
+            <div className="mb-6 flex flex-wrap gap-2" aria-label={`Filter ${service.shortTitle}`}>
+              <button
+                type="button"
+                onClick={() => setSelectedGroup('all')}
+                className={`cursor-pointer px-4 py-2 text-[12px] font-bold transition-colors ${
+                  selectedGroup === 'all'
+                    ? 'bg-[#17372f] text-[#fffdf7]'
+                    : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
+                }`}
+              >
+                All ({service.products.length})
+              </button>
+              {service.groups.map((groupName) => {
+                const active = selectedGroup === groupName
+                const count = service.products.filter((p) => p.group === groupName).length
+                return (
+                  <button
+                    key={groupName}
+                    type="button"
+                    onClick={() => setSelectedGroup(groupName)}
+                    className={`cursor-pointer px-4 py-2 text-[12px] font-bold transition-colors ${
+                      active
+                        ? 'bg-[#17372f] text-[#fffdf7]'
+                        : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
+                    }`}
+                  >
+                    {groupName} ({count})
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          {/* Optional Clinical Guidance / Supply Policy Callout */}
+          {service.clinicalBanner && (
+            <div className="mb-8 border-l-2 border-[#9a8660] bg-[#f3efe4] px-5 py-4 text-[13.5px] leading-[1.7] text-[#526158]">
+              <strong className="text-[#17372f]">{service.clinicalBanner.title}</strong>{' '}
+              {service.clinicalBanner.copy}
+              {service.clinicalBanner.links?.length > 0 && (
+                <span className="ml-1 inline-flex flex-wrap gap-x-3 gap-y-1">
+                  {service.clinicalBanner.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={(event) =>
+                        onNavigate?.(event, { href: link.href, isRoute: true })
+                      }
+                      className="font-bold text-[#17372f] underline underline-offset-4 hover:text-[#71806a]"
+                    >
+                      Explore {link.label} →
+                    </a>
+                  ))}
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((product) => (
               <ProductCard
                 key={product.code}
                 product={{
                   ...product,
-                  dotClass: service.dotClass,
-                  badgeClass: service.badgeClass,
-                  textAccentClass: service.textAccentClass,
-                  barGradientClass: service.barGradientClass,
-                  borderHoverClass: service.borderHoverClass,
+                  serviceId: service.id,
+                  serviceTitle: service.shortTitle,
+                  servicePath: null,
                 }}
+                onNavigate={onNavigate}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Compact 4-Step Care Strip */}
-      <section className="border-y border-slate-200/80 bg-white py-14 sm:py-16">
+      {/* 4-Step Care Journey */}
+      <section className="border-y border-[#17372f]/10 bg-[#e9eddf] py-14 sm:py-16">
         <div className={SHELL}>
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#1d5fd6]">
-                Fitting Process
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
+                Fitting process
               </span>
-              <h2 className="mt-1.5 text-[clamp(22px,2.8vw,32px)] font-bold tracking-[-0.025em] text-[#0f172a]">
+              <h2 className="mt-2 font-serif text-[clamp(28px,3.2vw,40px)] leading-[1.1] text-[#17372f]">
                 How your care journey works
               </h2>
             </div>
-            <span className="text-[13px] text-slate-500">
-              Guided step by step at our Namli, Ratlam clinic
+            <span className="text-[13px] text-[#526158]">
+              Namli, Ratlam clinic &amp; home-visit guidance
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MINI_STEPS.map((st) => (
-              <div
-                key={st.num}
-                className="rounded-2xl border border-slate-200/80 bg-[#f8fafc] p-5"
-              >
-                <span className={`font-mono text-[11px] font-bold ${service.textAccentClass}`}>
-                  {st.num}
+          <div className="grid gap-px overflow-hidden border border-[#17372f]/10 bg-[#17372f]/10 sm:grid-cols-2 lg:grid-cols-4">
+            {CARE_STEPS.map((step) => (
+              <div key={step.num} className="bg-[#fffdf7] p-6">
+                <span className="text-[11px] font-bold tracking-[0.12em] text-[#9a8660]">
+                  {step.num}
                 </span>
-                <h3 className="mt-2 text-[16px] font-bold text-[#0f172a]">
-                  {st.title}
+                <h3 className="mt-3 font-serif text-[23px] text-[#17372f]">
+                  {step.title}
                 </h3>
-                <p className="mt-1.5 mb-0 text-[13px] leading-[1.6] text-slate-600">
-                  {st.desc}
+                <p className="mt-2 mb-0 text-[13.5px] leading-[1.68]">
+                  {step.desc}
                 </p>
               </div>
             ))}
@@ -239,58 +360,60 @@ export default function ServiceDetailPage({ service, onNavigate }) {
         </div>
       </section>
 
-      {/* Service-Specific Mini FAQ */}
-      <section className="py-16 sm:py-20">
-        <div className={`${SHELL} grid grid-cols-1 items-start gap-10 lg:grid-cols-12`}>
-          <div className="lg:col-span-4">
-            <span className={`text-[11px] font-bold uppercase tracking-[0.18em] ${service.textAccentClass}`}>
-              Common Questions
+      {/* Service-Specific FAQs */}
+      <section className="bg-[#fffdf7] py-16 sm:py-20">
+        <div className={`${SHELL} grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#71806a]">
+              Common questions
             </span>
-            <h2 className="mt-2 text-[clamp(24px,3vw,34px)] font-bold leading-[1.16] tracking-[-0.025em] text-[#0f172a]">
-              Questions about {service.shortTitle.toLowerCase()}
+            <h2 className="mt-3 font-serif text-[clamp(28px,3.4vw,42px)] leading-[1.08] text-[#17372f]">
+              About {service.shortTitle.toLowerCase()}
             </h2>
-            <p className="mt-3 text-[14px] leading-[1.7] text-slate-600">
-              Have a specific medical query? Message our team on WhatsApp for
-              personalised advice.
+            <p className="mt-4 max-w-[360px] text-[14px] leading-[1.72]">
+              Have a specific prescription or clinical query? Message our team on
+              WhatsApp for personalised guidance.
             </p>
+            <a
+              href={waAssessUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex items-center gap-2 border-b border-[#17372f] pb-1.5 text-[13px] font-bold text-[#17372f]"
+            >
+              Ask on WhatsApp <span aria-hidden="true">→</span>
+            </a>
           </div>
 
-          <div className="flex flex-col gap-3 lg:col-span-8">
+          <div className="divide-y divide-[#17372f]/12 border-y border-[#17372f]/12">
             {service.faqs.map((item, idx) => {
               const isOpen = openFaq === idx
               return (
-                <div
-                  key={item.q}
-                  className={`overflow-hidden rounded-2xl border bg-white transition-[border-color,box-shadow] duration-200 ${isOpen ? 'border-[#1d5fd6]/30 shadow-sm' : 'border-slate-200/90'
-                    }`}
-                >
+                <div key={item.q}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
                   >
-                    <span className="text-[15px] font-bold text-[#0f172a]">
+                    <span className="font-serif text-[21px] leading-snug text-[#17372f] sm:text-[23px]">
                       {item.q}
                     </span>
                     <span
-                      className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-transform duration-200 ${isOpen
-                        ? 'rotate-45 border-[#1d5fd6] bg-[#1d5fd6] text-white'
-                        : 'border-slate-200 bg-slate-50 text-slate-600'
-                        }`}
+                      className={`grid h-8 w-8 shrink-0 place-items-center border border-[#17372f]/20 text-[18px] leading-none text-[#17372f] transition-transform duration-200 ${
+                        isOpen ? 'rotate-45 bg-[#17372f] text-[#fffdf7]' : 'bg-[#f3efe4]'
+                      }`}
                       aria-hidden="true"
                     >
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 5v14M5 12h14" />
-                      </svg>
+                      +
                     </span>
                   </button>
                   <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                      }`}
+                    className={`grid transition-[grid-template-rows,opacity] duration-250 ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="m-0 border-t border-slate-100 px-5 pt-3 pb-4 text-[14px] leading-[1.7] text-slate-600">
+                      <p className="m-0 pb-5 pr-8 text-[14px] leading-[1.76]">
                         {item.a}
                       </p>
                     </div>
@@ -302,44 +425,52 @@ export default function ServiceDetailPage({ service, onNavigate }) {
         </div>
       </section>
 
-      {/* Explore Other Services */}
-      <section className="border-t border-slate-200/80 bg-white py-14 sm:py-16">
+      {/* Explore All Other 5 Categories */}
+      <section className="border-t border-[#17372f]/10 bg-[#f3efe4] py-14 sm:py-16">
         <div className={SHELL}>
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-[18px] font-bold text-[#0f172a]">
-              Explore other specialties
-            </h2>
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#71806a]">
+                Continue exploring
+              </span>
+              <h2 className="mt-2 font-serif text-[30px] text-[#17372f] sm:text-[36px]">
+                Other services &amp; categories
+              </h2>
+            </div>
             <a
               href="/products"
-              onClick={(e) => onNavigate(e, { href: '/products', isRoute: true })}
-              className="text-[13px] font-semibold text-[#1d5fd6] hover:text-[#0f172a]"
+              onClick={(event) =>
+                onNavigate?.(event, { href: '/products', isRoute: true })
+              }
+              className="border-b border-[#17372f] pb-1 text-[13px] font-bold text-[#17372f]"
             >
-              View all products →
+              View full catalogue →
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {otherServices.map((other) => (
               <a
                 key={other.id}
                 href={other.path}
-                onClick={(e) => onNavigate(e, { href: other.path, isRoute: true })}
-                className={`group flex items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5 transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md ${other.borderHoverClass}`}
+                onClick={(event) =>
+                  onNavigate?.(event, { href: other.path, isRoute: true })
+                }
+                className="group flex flex-col justify-between border border-[#17372f]/12 bg-[#fffdf7] p-6 transition-colors hover:border-[#17372f]/35"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
-                    <span className={`h-2 w-2 rounded-full ${other.dotClass}`} aria-hidden="true" />
-                    Specialty {other.index}
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#9a8660]">
+                    Category {other.index} · {other.products.length} items
                   </span>
-                  <h3 className="mt-2 text-[17px] font-bold text-[#0f172a] transition-colors group-hover:text-[#1d5fd6]">
+                  <h3 className="mt-2.5 font-serif text-[24px] leading-snug text-[#17372f]">
                     {other.title}
                   </h3>
-                  <p className="mt-1 mb-0 text-[12.5px] text-slate-500">
-                    {other.products.length} products available
+                  <p className="mt-2 mb-0 text-[13px] leading-[1.65] text-[#526158]">
+                    {other.eyebrow}
                   </p>
                 </div>
-                <span className="mt-1 text-[16px] text-slate-400 transition-[transform,color] group-hover:translate-x-1 group-hover:text-[#1d5fd6]">
-                  →
+                <span className="mt-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#17372f] transition-transform group-hover:translate-x-1">
+                  Open category <span aria-hidden="true">→</span>
                 </span>
               </a>
             ))}

@@ -38,7 +38,15 @@ export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
                   Products
                 </a>
               </li>
-              <li><a href="#faq" className="hover:text-white">Questions</a></li>
+              <li>
+                <a
+                  href="#faq"
+                  onClick={(event) => onNavigate?.(event, { href: '#faq' })}
+                  className="hover:text-white"
+                >
+                  Questions
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -56,6 +64,12 @@ export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
               className="mt-5 inline-block text-[13.5px] font-bold text-[#fffdf7]"
             >
               +91 9424526821
+            </a>
+            <a
+              href="tel:+917240808250"
+              className="mt-2 block text-[13.5px] font-bold text-[#fffdf7]"
+            >
+              +91 724 080 8250
             </a>
           </div>
         </div>
