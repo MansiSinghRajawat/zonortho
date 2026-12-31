@@ -440,3 +440,9 @@ export const ALL_PRODUCTS = SERVICES.flatMap((service) =>
 export function getServiceByPath(pathname) {
   return SERVICES.find((s) => s.path === pathname) ?? null
 }
+
+export function getProductByPath(pathname) {
+  return ALL_PRODUCTS.find(
+    (product) => `/products/${product.code.toLowerCase()}` === pathname,
+  ) ?? null
+}

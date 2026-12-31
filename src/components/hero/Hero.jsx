@@ -1,65 +1,68 @@
-import EclipseArcCanvas from '../EclipseArcCanvas'
-import { ZonoHeroLogo } from '../ZonoLogo'
+import clinicalProsthetics from '../../assets/clinical-prosthetics.jpg'
 
-const SHELL = 'mx-auto w-[min(1180px,calc(100%-48px))] max-[780px]:w-[calc(100%-32px)]'
-
-export default function Hero({ replayKey, onReplayLogo, onReplayIntro }) {
+export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_0%,#0d1c66_0%,#05081a_46%,#03040a_80%)] pt-[132px] pb-[80px] max-[780px]:pt-[104px] max-[780px]:pb-[72px]">
-      <div
-        className="pointer-events-none absolute -top-[78vh] left-1/2 z-0 h-[122vmax] w-[138vmax] rounded-full bg-[radial-gradient(circle_at_50%_82%,rgba(30,86,255,0.36)_0%,rgba(28,62,235,0.14)_24%,transparent_52%)] blur-[46px] [transform:translateX(-50%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-[86vh] left-1/2 z-0 h-[130vmax] w-[130vmax] animate-pulse rounded-full border-2 border-[rgba(185,212,255,0.9)] bg-[radial-gradient(circle_at_50%_96%,rgba(22,68,255,0.48)_0%,rgba(6,12,46,0.88)_18%,rgba(3,4,12,0.98)_42%)] [box-shadow:0_0_28px_rgba(78,130,255,0.95),0_0_90px_rgba(34,85,255,0.85),inset_0_0_60px_rgba(78,130,255,0.55)] [transform:translateX(-50%)] motion-reduce:animate-none"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-[6vh] right-[22vw] z-[1] h-[220px] w-[340px] animate-pulse rounded-full bg-[radial-gradient(ellipse_at_50%_50%,rgba(165,206,255,0.28)_0%,rgba(48,102,255,0.16)_42%,transparent_72%)] blur-[28px] [transform:rotate(-16deg)] max-[780px]:right-[12vw] max-[780px]:h-[190px] max-[780px]:w-[120px] motion-reduce:animate-none"
-        aria-hidden="true"
-      />
-      <EclipseArcCanvas />
-
-      <div className={`${SHELL} relative z-[3] mt-[6vh] flex flex-col items-center text-center`}>
-        <ZonoHeroLogo replayKey={replayKey} onReplay={onReplayLogo} />
-
-        <div className="mt-5 flex w-full items-center gap-5 px-1 max-[780px]:mt-3.5 max-[780px]:gap-3">
-          <span
-            className="h-px flex-1 bg-gradient-to-r from-transparent via-[rgba(140,185,255,0.38)] to-[rgba(220,234,255,0.82)]"
-            aria-hidden="true"
-          />
-          <span className="shrink-0 pl-[0.58em] text-[clamp(10.5px,1.45vw,19px)] font-normal uppercase leading-none tracking-[0.58em] text-white/95 [font-family:Michroma,sans-serif] [text-shadow:0_0_16px_rgba(108,160,255,0.72),0_0_34px_rgba(34,85,255,0.45)] max-[780px]:pl-[0.28em] max-[780px]:tracking-[0.28em]">
-            HEALTHCARE
+    <section
+      id="top"
+      className="relative overflow-hidden bg-[#f3efe4] pt-[106px] min-[781px]:pt-[118px]"
+    >
+      <div className="mx-auto grid min-h-[650px] w-[min(1180px,calc(100%-48px))] items-stretch min-[781px]:grid-cols-[0.92fr_1.08fr] max-[780px]:w-[calc(100%-32px)] max-[780px]:min-h-0 max-[780px]:grid-cols-1 max-[780px]:gap-8 max-[780px]:pb-10">
+        <div className="flex flex-col justify-center pr-12 max-[980px]:pr-6 max-[780px]:pr-0">
+          <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#71806a]">
+            Prosthetics · Orthotics · Mobility care
           </span>
-          <span
-            className="h-px flex-1 bg-gradient-to-l from-transparent via-[rgba(140,185,255,0.38)] to-[rgba(220,234,255,0.82)]"
-            aria-hidden="true"
-          />
+
+          <h1 className="mt-5 max-w-[620px] font-serif text-[clamp(48px,6vw,82px)] leading-[0.96] tracking-[-0.055em] text-[#17372f]">
+            A little more
+            <span className="block italic text-[#728168]">ease.</span>
+            A lot more life.
+          </h1>
+
+          <p className="mt-6 max-w-[520px] text-[16px] leading-[1.75] text-[#526158] max-[780px]:text-[15px]">
+            Personalised prosthetic and orthotic care in Ratlam, designed around
+            your comfort, confidence and everyday movement.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="https://wa.me/919424526821?text=Hello%20Zonortho%20Healthcare%2C%20I%20would%20like%20to%20book%20a%20consultation."
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-3 bg-[#17372f] px-6 py-4 text-[13px] font-bold text-[#fffdf7] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#2d5146]"
+            >
+              Book your first visit
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#services"
+              className="inline-flex items-center px-5 py-4 text-[13px] font-bold text-[#17372f] underline decoration-[#9aa18d] underline-offset-8 transition-colors hover:text-[#71806a]"
+            >
+              Explore our care
+            </a>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#17372f]/12 pt-5 text-[12px] font-semibold text-[#526158]">
+            <span>Clinic appointments</span>
+            <span>Home-visit care</span>
+            <span>Follow-up support</span>
+          </div>
         </div>
 
-        <p className="mt-8 mb-[30px] text-[clamp(12px,1.25vw,15px)] font-medium uppercase tracking-[0.26em] text-[rgba(218,230,255,0.72)] max-[780px]:mt-6 max-[780px]:mb-6 max-[780px]:tracking-[0.18em]">
-          MOBILITY THAT SIMPLY WORKS
-        </p>
-
-        <div className="flex flex-col items-center gap-[14px]">
-          <a
-            href="https://wa.me/919424526821?text=Hello%20Zonortho%20Healthcare%2C%20I%20would%20like%20to%20book%20a%20consultation."
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex cursor-pointer items-center justify-center rounded-full border-0 bg-white px-[34px] py-[15px] text-[14px] font-bold text-[#070a18] [box-shadow:0_8px_28px_rgba(78,130,255,0.24)] [transition:transform_0.18s_ease,box-shadow_0.18s_ease,background_0.18s_ease] hover:-translate-y-0.5 hover:bg-[#eef3ff] hover:[box-shadow:0_12px_34px_rgba(78,130,255,0.4)]"
-          >
-            Book Consultation
-          </a>
-          <span className="text-[12px] tracking-[0.04em] text-[rgba(190,204,245,0.5)]">
-            From pain to relief · Clinic &amp; Home-Visit Care
-          </span>
-          <button
-            type="button"
-            className="mt-1 cursor-pointer rounded-full border border-[rgba(150,180,255,0.24)] bg-transparent px-3 py-[5px] font-mono text-[10px] uppercase tracking-[0.08em] text-[rgba(215,228,255,0.72)] [transition:border-color_0.18s_ease,color_0.18s_ease,background_0.18s_ease] hover:border-white hover:bg-white/[0.08] hover:text-white"
-            onClick={onReplayIntro}
-          >
-            ↺ Replay Intro
-          </button>
+        <div className="relative min-h-[650px] max-[780px]:min-h-[520px]">
+          <img
+            src={clinicalProsthetics}
+            alt="Specialist fitting a prosthetic limb for a patient"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#17372f]/10 via-transparent to-[#17372f]/5" />
+          <div className="absolute bottom-6 left-6 max-w-[260px] bg-[#fffdf7]/95 px-5 py-4 shadow-[0_16px_40px_rgba(23,55,47,0.12)] backdrop-blur-sm max-[780px]:left-4">
+            <p className="m-0 text-[10px] font-bold uppercase tracking-[0.16em] text-[#71806a]">
+              One-to-one care
+            </p>
+            <p className="mt-2 m-0 font-serif text-[20px] leading-[1.25] text-[#17372f]">
+              Your movement goals guide every fitting.
+            </p>
+          </div>
         </div>
       </div>
     </section>
