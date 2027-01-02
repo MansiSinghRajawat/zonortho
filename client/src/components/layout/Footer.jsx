@@ -75,8 +75,8 @@ export default function Footer({ onHomeClick, onAboutClick, onNavigate }) {
         </div>
 
         <div className="flex flex-col justify-between gap-3 pt-6 text-[11.5px] text-[#aebdad] sm:flex-row">
-          <span>© 2026 Zonortho Healthcare</span>
-          <span>Prosthetics · Orthotics · Footcare</span>
+          <span>© 2027 Zonortho Healthcare</span>
+          <span>Prosthetics · Orthotics · Footcare · Silicone Restoration · Supports</span>
         </div>
       </div>
     </footer>

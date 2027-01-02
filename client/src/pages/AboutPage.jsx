@@ -70,7 +70,7 @@ export default function AboutPage({ onNavigate }) {
                 onClick={(event) => onNavigate?.(event, { href: '/products', isRoute: true })}
                 className="inline-flex items-center gap-3 bg-[#17372f] px-6 py-4 text-[13px] font-bold text-[#fffdf7]"
               >
-                Explore services
+                Explore products
                 <span aria-hidden="true">→</span>
               </a>
               <a

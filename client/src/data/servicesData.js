@@ -391,7 +391,7 @@ export const SERVICES = [
     eyebrow: 'Lifelike Custom Prosthetic Artistry',
     headline: 'Natural-looking silicone restorations crafted to match you.',
     description:
-      'High-definition, medical-grade silicone restorations colour-matched to your natural skin tone — gently restoring partial hands, fingers, toes, feet, and facial contours with comfort and dignity.',
+      'High-definition, medical-grade silicone restorations colour-matched to your natural skin tone — gently restoring partial hands, fingers, toes, and partial feet with comfort and dignity.',
     heroImage: siliconeRestorationHeroImg,
     heroAlt:
       'Hollow skin-tone medical silicone prosthetic hand glove on pale linen beside three colour-matched silicone finger prostheses and skin-tone swatch discs',
@@ -515,8 +515,8 @@ export const ORTHOPEDIC_SUPPORTS = {
       copy: 'We explain clearly where ready-made supports help and when a custom-moulded orthosis is clinically needed instead.',
     },
     {
-      title: 'Safe Height Setup',
-      copy: 'Crutches, walkers, and rollators are adjusted to proper height and elbow angle rather than handed over unadjusted.',
+      title: 'Wear & Care Guidance',
+      copy: 'Clear instructions on proper placement, wear duration, and daily care so supports stay comfortable and effective.',
     },
   ],
   faqs: [
@@ -529,8 +529,8 @@ export const ORTHOPEDIC_SUPPORTS = {
       a: 'Prefabricated AFOs suit mild, flexible foot drop without fixed deformity or significant spasticity. If there is spasticity, asymmetry, or deformity, a custom-moulded AFO provides safer total-contact control.',
     },
     {
-      q: 'How should axillary crutches be fitted safely?',
-      a: 'The top pad should sit 2–3 finger-widths below the armpit, with handgrips aligned to the wrist crease and elbows bent 15°–30°, supporting body weight through your hands rather than the armpits.',
+      q: 'How long should I wear a soft cervical collar or lumbar belt each day?',
+      a: 'Usually for short-term support during aggravating activities or as advised by your doctor — continuous prolonged wear can weaken supporting muscles and delay recovery.',
     },
   ],
   products: [

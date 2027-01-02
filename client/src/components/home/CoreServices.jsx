@@ -25,7 +25,7 @@ const SERVICES = [
     title: 'Silicone restoration',
     href: '/services/silicone-restoration',
     copy: 'Lifelike medical-grade silicone restorations colour-matched to your natural skin tone for everyday confidence.',
-    items: ['Fingers & partial hands', 'Partial feet & toes', 'Cosmetic gloves & ears'],
+    items: ['Fingers & partial hands', 'Partial feet & toes', 'Silicone toe spacers'],
   },
   {
     number: '05',
