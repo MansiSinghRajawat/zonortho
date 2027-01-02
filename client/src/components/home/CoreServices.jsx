@@ -25,21 +25,14 @@ const SERVICES = [
     title: 'Silicone restoration',
     href: '/services/silicone-restoration',
     copy: 'Lifelike medical-grade silicone restorations colour-matched to your natural skin tone for everyday confidence.',
-    items: ['Fingers & partial hands', 'Partial feet & toes', 'Cosmetic gloves & ears'],
+    items: ['Fingers & partial hands', 'Partial feet & toes', 'Silicone toe spacers'],
   },
   {
     number: '05',
     title: 'Supports & braces',
     href: '/services/orthopedic-supports',
-    copy: 'Ready-made joint braces, belts, collars, splints and height-fitted mobility aids sized to measurement.',
-    items: ['Knee, spine & neck supports', 'Elbow, wrist & ankle braces', 'Crutches, walkers & rollators'],
-  },
-  {
-    number: '06',
-    title: 'Surgical & orthopedic',
-    href: '/services/surgical-orthopedic-products',
-    copy: 'Prosthetic liners, stump socks, rehab tools and enquiry-based surgical or post-surgery supplies.',
-    items: ['Liners & stump socks', 'Rehab & physio items', 'Post-op & surgical enquiries'],
+    copy: 'Ready-made joint braces, belts, collars, splints and ankle supports sized to measurement.',
+    items: ['Knee, spine & neck supports', 'Elbow, wrist & thumb splints', 'Ankle braces & insoles'],
   },
 ]
 
@@ -102,6 +95,27 @@ export default function CoreServices({ onNavigate }) {
               </span>
             </a>
           ))}
+          <a
+            href="/products"
+            onClick={(event) =>
+              onNavigate?.(event, { href: '/products', isRoute: true })
+            }
+            className="group flex min-h-[300px] flex-col bg-[#f3efe4] p-6 transition-colors duration-300 hover:bg-[#17372f] sm:min-h-[340px] sm:p-8 lg:p-9"
+          >
+            <span className="text-[11px] font-bold text-[#9a8660] transition-colors group-hover:text-[#cbbd9d]">
+              All
+            </span>
+            <h3 className="mt-7 font-serif text-[28px] leading-[1.08] text-[#17372f] transition-colors group-hover:text-[#fffdf7] sm:text-[31px]">
+              Browse full catalogue
+            </h3>
+            <p className="mt-4 text-[14.5px] leading-[1.72] text-[#526158] transition-colors group-hover:text-[#d9e1d5]">
+              Explore every prosthetic, orthotic, footcare, silicone restoration and bracing solution side by side.
+            </p>
+            <span className="mt-auto inline-flex items-center gap-2 border-t border-[#17372f]/10 pt-5 text-[12.5px] font-bold text-[#17372f] transition-[color,transform] group-hover:translate-x-1 group-hover:border-white/15 group-hover:text-[#fffdf7]">
+              View all products
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-5 border-b border-[#17372f]/15 pb-7 sm:flex-row sm:items-center">

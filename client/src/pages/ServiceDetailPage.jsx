@@ -249,7 +249,7 @@ export default function ServiceDetailPage({ service, onNavigate }) {
             </a>
           </div>
 
-          {/* Optional Sub-Group Filters (Supports & Braces / Surgical & Orthopedic) */}
+          {/* Optional Sub-Group Filters (Supports & Braces) */}
           {service.groups && service.groups.length > 0 && (
             <div className="mb-6 flex flex-wrap gap-2" aria-label={`Filter ${service.shortTitle}`}>
               <button

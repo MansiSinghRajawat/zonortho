@@ -3,7 +3,6 @@ import {
   ALL_PRODUCTS,
   PRODUCT_CATEGORIES,
   SUPPORT_GROUPS,
-  SURGICAL_GROUPS,
   buildWhatsAppUrl,
 } from '../data/servicesData'
 import ProductCard from '../components/products/ProductCard'
@@ -24,8 +23,7 @@ export default function ProductsPage({ onNavigate }) {
         return false
       }
       if (
-        (selectedCategory === 'orthopedic-supports' ||
-          selectedCategory === 'surgical-orthopedic-products') &&
+        selectedCategory === 'orthopedic-supports' &&
         selectedGroup !== 'all' &&
         product.group !== selectedGroup
       ) {
@@ -212,7 +210,7 @@ export default function ProductsPage({ onNavigate }) {
                       : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
                   }`}
                 >
-                  All Sections (20)
+                  All Sections ({ALL_PRODUCTS.filter((p) => p.serviceId === 'orthopedic-supports').length})
                 </button>
                 {SUPPORT_GROUPS.map((groupName) => {
                   const active = selectedGroup === groupName
@@ -253,52 +251,6 @@ export default function ProductsPage({ onNavigate }) {
                   diabetic offloading care
                 </a>
                 .
-              </div>
-            </div>
-          )}
-
-          {/* Sub-section filter bar + honest supply note when Surgical & Orthopedic is selected */}
-          {selectedCategory === 'surgical-orthopedic-products' && (
-            <div className="mt-5 space-y-4">
-              <div className="flex flex-wrap gap-2" aria-label="Filter surgical and orthopedic supplies by availability">
-                <button
-                  type="button"
-                  onClick={() => setSelectedGroup('all')}
-                  className={`px-3.5 py-2 text-[11.5px] font-bold transition-colors ${
-                    selectedGroup === 'all'
-                      ? 'bg-[#71806a] text-[#fffdf7]'
-                      : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
-                  }`}
-                >
-                  All Items (7)
-                </button>
-                {SURGICAL_GROUPS.map((groupName) => {
-                  const active = selectedGroup === groupName
-                  const count = ALL_PRODUCTS.filter(
-                    (p) =>
-                      p.serviceId === 'surgical-orthopedic-products' &&
-                      p.group === groupName,
-                  ).length
-                  return (
-                    <button
-                      key={groupName}
-                      type="button"
-                      onClick={() => setSelectedGroup(groupName)}
-                      className={`px-3.5 py-2 text-[11.5px] font-bold transition-colors ${
-                        active
-                          ? 'bg-[#71806a] text-[#fffdf7]'
-                          : 'border border-[#17372f]/12 bg-[#f3efe4] text-[#526158] hover:border-[#17372f]/30'
-                      }`}
-                    >
-                      {groupName} ({count})
-                    </button>
-                  )
-                })}
-              </div>
-
-              <div className="border-l-2 border-[#9a8660] bg-[#f3efe4] px-5 py-4 text-[13px] leading-[1.68] text-[#526158]">
-                <strong className="text-[#17372f]">Transparent supply policy:</strong>{' '}
-                For items beyond our standard ready-made range (post-surgery, operation theatre, or general consumables), send us the exact item or prescription on WhatsApp. We confirm availability plainly before taking any order.
               </div>
             </div>
           )}

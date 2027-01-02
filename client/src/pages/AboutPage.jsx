@@ -70,7 +70,7 @@ export default function AboutPage({ onNavigate }) {
                 onClick={(event) => onNavigate?.(event, { href: '/products', isRoute: true })}
                 className="inline-flex items-center gap-3 bg-[#17372f] px-6 py-4 text-[13px] font-bold text-[#fffdf7]"
               >
-                Explore services
+                Explore products
                 <span aria-hidden="true">→</span>
               </a>
               <a
@@ -271,7 +271,6 @@ export default function AboutPage({ onNavigate }) {
                   <option value="Foot Care">Foot Care</option>
                   <option value="Silicone Cosmetic Restoration">Silicone Cosmetic Restoration</option>
                   <option value="Orthopedic Supports & Braces">Orthopedic Supports &amp; Braces</option>
-                  <option value="Surgical & Orthopedic Products">Surgical &amp; Orthopedic Products</option>
                   <option value="Clinic or Home-Visit Consultation">Clinic or Home-Visit Consultation</option>
                   <option value="Other Enquiry">Other Enquiry</option>
                 </select>
