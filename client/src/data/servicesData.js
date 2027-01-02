@@ -1,9 +1,45 @@
-import clinicalProstheticsImg from '../assets/clinical-prosthetics.jpg'
-import clinicalOrthoticsImg from '../assets/clinical-orthotics.jpg'
-import clinicalFootcareImg from '../assets/clinical-footcare.jpg'
-import aboutVisionImg from '../assets/about-vision-4k.jpg'
-import aboutMainImg from '../assets/about-main-4k.jpg'
-import productsHeroStudioImg from '../assets/products-hero-studio.jpg'
+import orthoticsHeroStudioImg from '../assets/orthotics-hero-studio.jpg'
+import footCareHeroStudioImg from '../assets/foot-care-hero-studio.jpg'
+import siliconeRestorationHeroImg from '../assets/silicone-restoration-hero.jpg'
+import orthopedicSupportsHeroImg from '../assets/Orthopedic Products on Stone Pedestals.png'
+import prostheticsHeroWorkshopImg from '../assets/prosthetics-hero-workshop.jpg'
+import bkProsthesisImg from '../assets/product-bk-prosthesis.jpg'
+import akProsthesisImg from '../assets/product-ak-prosthesis.jpg'
+import prostheticFootImg from '../assets/product-prosthetic-foot.png'
+import prostheticKneeImg from '../assets/product-knee-joint.png'
+import prostheticArmImg from '../assets/product-prosthetic-arm.png'
+import runningBladeImg from '../assets/product-running-blade.png'
+import afoImg from '../assets/product-afo.png'
+import kafoImg from '../assets/product-kafo.png'
+import hkafoImg from '../assets/product-hkafo.png'
+import kneeBraceImg from '../assets/product-knee-brace.png'
+import spinalBraceImg from '../assets/product-spinal-brace.png'
+import collarSplintImg from '../assets/product-collar-splint.png'
+import diabeticOffloadingImg from '../assets/product-diabetic-offloading.png'
+import customInsolesImg from '../assets/product-custom-insoles.png'
+import plantarInsolesImg from '../assets/product-plantar-insoles.png'
+import diabeticShoeImg from '../assets/product-diabetic-shoe.png'
+import sportsInsolesImg from '../assets/product-sports-insoles.png'
+import siliconePadsImg from '../assets/product-silicone-pads.png'
+import siliconeFingerImg from '../assets/product-silicone-finger.png'
+import siliconeHandImg from '../assets/product-silicone-hand.png'
+import siliconeFootImg from '../assets/product-silicone-foot.png'
+import siliconeToeImg from '../assets/product-silicone-toe.png'
+import kneeSleeveImg from '../assets/product-knee-sleeve.png'
+import hingedKneeImg from '../assets/product-hinged-knee.png'
+import kneeImmobiliserImg from '../assets/product-knee-immobiliser.png'
+import oaKneeBraceImg from '../assets/product-oa-knee-brace.png'
+import lumbarBeltImg from '../assets/product-lumbar-belt.png'
+import sacroLumbarBeltImg from '../assets/product-sacro-lumbar-belt.png'
+import softCollarImg from '../assets/product-soft-collar.png'
+import rigidCollarImg from '../assets/product-rigid-collar.png'
+import elbowSupportImg from '../assets/product-elbow-support.png'
+import wristSplintImg from '../assets/product-wrist-splint.png'
+import thumbSpicaImg from '../assets/product-thumb-spica.png'
+import armSlingImg from '../assets/product-arm-sling.png'
+import ankleBraceImg from '../assets/product-ankle-brace.png'
+import readyAfoImg from '../assets/product-ready-afo.png'
+import archInsolesImg from '../assets/product-arch-insoles.png'
 
 export const WA_PHONE = '919424526821'
 export const DISPLAY_PHONE = '+91 9424526821'
@@ -23,9 +59,9 @@ export const SERVICES = [
     headline: 'Custom prosthetic limbs built for balance and daily freedom.',
     description:
       'Every prosthesis at Zonortho is measured, aligned, and fitted around your anatomy and activity level — from comfortable everyday walking legs to lightweight carbon-fiber active and upper-limb solutions.',
-    heroImage: clinicalProstheticsImg,
+    heroImage: prostheticsHeroWorkshopImg,
     heroAlt:
-      'Indian prosthetist inspecting and adjusting a carbon-fiber below-knee prosthetic leg for a patient in a bright modern clinic',
+      'Below-knee carbon-fiber prosthesis, above-knee ivory-socket prosthesis, carbon running blade, and bionic prosthetic hand arranged on a sunlit oak clinic workbench',
     heroAspect: 'aspect-[3/4] max-h-[520px]',
     benefits: [
       {
@@ -45,6 +81,7 @@ export const SERVICES = [
       {
         code: 'PR-01',
         name: 'Below-Knee Prosthesis (Transtibial)',
+        image: bkProsthesisImg,
         shortDesc:
           'Custom transtibial prosthetic leg built with a contoured socket, modular pylon, and activity-matched foot for stable everyday walking.',
         bestFor: 'Below-knee (transtibial) amputations for daily indoor & outdoor walking',
@@ -55,6 +92,7 @@ export const SERVICES = [
       {
         code: 'PR-02',
         name: 'Above-Knee Prosthesis (Transfemoral)',
+        image: akProsthesisImg,
         shortDesc:
           'Complete transfemoral system pairing a contoured thigh socket with a knee joint and foot chosen for stance safety and smooth stride.',
         bestFor: 'Above-knee (transfemoral) amputations requiring balanced knee control',
@@ -65,6 +103,7 @@ export const SERVICES = [
       {
         code: 'PR-03',
         name: 'Modular Prosthetic Foot',
+        image: prostheticFootImg,
         shortDesc:
           'Activity-matched SACH, single-axis, multi-axis, and carbon-fiber energy-storing (ESAR) feet designed for stable roll-over and varied terrain.',
         bestFor: 'Smooth heel-to-toe transition matched to walking speed & terrain',
@@ -75,6 +114,7 @@ export const SERVICES = [
       {
         code: 'PR-04',
         name: 'Prosthetic Knee Joint',
+        image: prostheticKneeImg,
         shortDesc:
           'Single-axis, manual-locking, weight-activated brake, polycentric, pneumatic, and hydraulic knee joints matched to stability needs and cadence.',
         bestFor: 'Stance safety, controlled swing phase & variable walking speeds',
@@ -85,6 +125,7 @@ export const SERVICES = [
       {
         code: 'PR-05',
         name: 'Upper-Limb Prosthesis (Artificial Hand)',
+        image: prostheticArmImg,
         shortDesc:
           'Transradial (below-elbow) and transhumeral (above-elbow) options covering cosmetic, body-powered, and myoelectric hands matched on assessment.',
         bestFor: 'Below-elbow & above-elbow upper-limb needs (confirmed on assessment)',
@@ -95,6 +136,7 @@ export const SERVICES = [
       {
         code: 'PR-06',
         name: 'Sports Prosthesis (Running Blade)',
+        image: runningBladeImg,
         shortDesc:
           'Carbon-fiber running-specific blades engineered for forefoot propulsion in athletic training — used separately from an everyday walking leg.',
         bestFor: 'Track, running & fitness training (not designed for everyday standing)',
@@ -128,9 +170,9 @@ export const SERVICES = [
     headline: 'Precision braces designed to stabilise, align, and relieve pain.',
     description:
       'From custom ankle-foot orthoses (AFO) and KAFO calipers to hinged knee and spinal braces, our orthotic devices support healing joints, improve posture, and restore safer movement.',
-    heroImage: clinicalOrthoticsImg,
+    heroImage: orthoticsHeroStudioImg,
     heroAlt:
-      'Orthotist specialist fitting a lightweight hinged knee brace and ankle-foot orthosis onto a smiling patient inside a sunlit clinic',
+      'Custom ivory ankle-foot orthosis, perforated TLSO spinal brace, charcoal bilateral hinged knee brace, and wrist-hand splint arranged on warm limestone',
     heroAspect: 'aspect-[3/4] max-h-[520px]',
     benefits: [
       {
@@ -150,6 +192,7 @@ export const SERVICES = [
       {
         code: 'OR-01',
         name: 'Ankle-Foot Orthosis (AFO)',
+        image: afoImg,
         shortDesc:
           'Custom thermoplastic or carbon-fiber AFO supporting ankle alignment, assisting toe clearance in swing phase, and reducing tripping risk.',
         bestFor: 'Foot drop, post-stroke rehab & ankle instability',
@@ -160,6 +203,7 @@ export const SERVICES = [
       {
         code: 'OR-02',
         name: 'Knee-Ankle-Foot Orthosis (KAFO)',
+        image: kafoImg,
         shortDesc:
           'Full-length lower-limb brace spanning knee, ankle, and foot with locking, hinged, or stance-control joints for safer standing and walking.',
         bestFor: 'Quadriceps weakness, post-polio recovery & knee-ankle instability',
@@ -170,6 +214,7 @@ export const SERVICES = [
       {
         code: 'OR-03',
         name: 'Hip-Knee-Ankle-Foot Orthosis (HKAFO)',
+        image: hkafoImg,
         shortDesc:
           'Comprehensive hip-to-foot orthosis with pelvic band and joint control providing aligned posture for standing and guided therapeutic mobility.',
         bestFor: 'Severe lower-limb weakness & assisted standing balance',
@@ -180,6 +225,7 @@ export const SERVICES = [
       {
         code: 'OR-04',
         name: 'Hinged & Unloader Knee Braces',
+        image: kneeBraceImg,
         shortDesc:
           'Bilateral hinged braces for ligament stability and range-of-motion control, plus 3-point unloader braces for medial or lateral knee osteoarthritis.',
         bestFor: 'ACL/PCL/MCL instability, post-op rehab & unicompartmental knee OA',
@@ -190,6 +236,7 @@ export const SERVICES = [
       {
         code: 'OR-05',
         name: 'Spinal Braces (LSO / TLSO) & Lumbar Belts',
+        image: spinalBraceImg,
         shortDesc:
           'Rigid and semi-rigid LSO/TLSO braces and lumbar support belts that limit spinal motion, offload healing segments, and support posture.',
         bestFor: 'Low back pain, disc injury, stable spinal fractures & post-op support',
@@ -200,6 +247,7 @@ export const SERVICES = [
       {
         code: 'OR-06',
         name: 'Cervical Collar & Wrist-Hand Splints',
+        image: collarSplintImg,
         shortDesc:
           'Soft, semi-rigid, and rigid cervical collars plus static or dynamic wrist-hand orthoses (WHO) supporting neutral positioning and tendon rest.',
         bestFor: 'Cervical strain, carpal tunnel syndrome, tendonitis & fracture rehab',
@@ -233,9 +281,9 @@ export const SERVICES = [
     headline: 'Pressure-relieving footcare built for steady, pain-free steps.',
     description:
       'Protect sensitive feet and relieve heel, arch, or forefoot strain with custom-moulded insoles, diabetic offloading orthotics, and supportive everyday footwear guidance.',
-    heroImage: clinicalFootcareImg,
+    heroImage: footCareHeroStudioImg,
     heroAlt:
-      'Confident Indian adult walking comfortably along a bright physiotherapy corridor wearing supportive custom orthopedic footwear',
+      'Extra-depth diabetic Velcro shoe, custom cork and foam orthotic insoles, offloading sandal, seamless diabetic sock, and silicone heel cup arranged on warm linen',
     heroAspect: 'aspect-[3/4] max-h-[520px]',
     benefits: [
       {
@@ -255,6 +303,7 @@ export const SERVICES = [
       {
         code: 'FC-01',
         name: 'Diabetic Foot Orthotics (Offloading)',
+        image: diabeticOffloadingImg,
         shortDesc:
           'Custom total-contact multi-density insoles built to redistribute plantar pressure away from bony prominences and protect neuropathic feet.',
         bestFor: 'Diabetic neuropathy, high-risk feet & pressure-ulcer prevention',
@@ -265,6 +314,7 @@ export const SERVICES = [
       {
         code: 'FC-02',
         name: 'Custom-Moulded Orthotic Insoles',
+        image: customInsolesImg,
         shortDesc:
           'Patient-specific insoles shaped from your foot impression or scan to support natural arches and distribute weight evenly during daily wear.',
         bestFor: 'Flat feet, high arches & prolonged standing fatigue',
@@ -275,6 +325,7 @@ export const SERVICES = [
       {
         code: 'FC-03',
         name: 'Plantar Fasciitis Orthotics',
+        image: plantarInsolesImg,
         shortDesc:
           'Deep heel-cup insoles with cushioned arch support that ease tension on the plantar fascia; modified gently for patients with diabetes.',
         bestFor: 'Heel pain, plantar fasciitis & non-neuropathic arch strain',
@@ -285,6 +336,7 @@ export const SERVICES = [
       {
         code: 'FC-04',
         name: 'Therapeutic Diabetic Footwear',
+        image: diabeticShoeImg,
         shortDesc:
           'Extra-depth, wide toe-box shoes with a seamless interior lining designed to accommodate custom insoles and reduce friction on sensitive feet.',
         bestFor: 'Diabetic foot protection, foot deformities & accommodating custom insoles',
@@ -295,6 +347,7 @@ export const SERVICES = [
       {
         code: 'FC-05',
         name: 'Sports & Activity Orthotic Insoles',
+        image: sportsInsolesImg,
         shortDesc:
           'Impact-absorbing, breathable insoles engineered to stabilise foot alignment and reduce fatigue during brisk walking, running, and long shifts.',
         bestFor: 'Running, sports impact & prolonged standing shifts',
@@ -305,6 +358,7 @@ export const SERVICES = [
       {
         code: 'FC-06',
         name: 'Silicone Heel & Forefoot Pads',
+        image: siliconePadsImg,
         shortDesc:
           'Medical-grade washable silicone heel cups, toe separators, and metatarsal pads providing focused cushioning for painful pressure spots.',
         bestFor: 'Heel pain, corns, bunions & metatarsalgia cushioning',
@@ -338,9 +392,9 @@ export const SERVICES = [
     headline: 'Natural-looking silicone restorations crafted to match you.',
     description:
       'High-definition, medical-grade silicone restorations colour-matched to your natural skin tone — gently restoring partial hands, fingers, toes, feet, and facial contours with comfort and dignity.',
-    heroImage: aboutVisionImg,
+    heroImage: siliconeRestorationHeroImg,
     heroAlt:
-      'Precision prosthetic engineering showcasing natural craftsmanship on a dark studio background',
+      'Hollow skin-tone medical silicone prosthetic hand glove on pale linen beside three colour-matched silicone finger prostheses and skin-tone swatch discs',
     heroAspect: 'aspect-[16/10]',
     benefits: [
       {
@@ -360,6 +414,7 @@ export const SERVICES = [
       {
         code: 'SR-01',
         name: 'Silicone Finger Prosthesis',
+        image: siliconeFingerImg,
         shortDesc:
           'Individually sculpted partial or full finger restoration in skin-tone medical silicone, finished with realistic acrylic or hybrid silicone nails.',
         bestFor: 'Single or multiple finger amputations',
@@ -370,6 +425,7 @@ export const SERVICES = [
       {
         code: 'SR-02',
         name: 'Silicone Partial Hand Restoration',
+        image: siliconeHandImg,
         shortDesc:
           'Custom-contoured palm and partial-hand silicone prosthesis designed for lifelike appearance, soft skin protection, and passive support.',
         bestFor: 'Partial hand & metacarpal-level limb differences',
@@ -380,6 +436,7 @@ export const SERVICES = [
       {
         code: 'SR-03',
         name: 'Silicone Partial Foot Prosthesis',
+        image: siliconeFootImg,
         shortDesc:
           'Custom silicone partial-foot restoration for transmetatarsal and Lisfranc levels; hybrid rigid carbon shells are advised for complex Chopart fits.',
         bestFor: 'Transmetatarsal, Lisfranc & select Chopart levels (hybrid where needed)',
@@ -390,6 +447,7 @@ export const SERVICES = [
       {
         code: 'SR-04',
         name: 'Silicone Toe Prosthesis',
+        image: siliconeToeImg,
         shortDesc:
           'Discreet custom silicone toe spacer shaped to help prevent adjacent toe drift, reduce forefoot pressure, and restore natural appearance.',
         bestFor: 'Single or multiple toe amputations (spacing & cosmesis)',
@@ -397,26 +455,7 @@ export const SERVICES = [
         clinicalNote:
           'By physically occupying the surgical gap, a custom toe prosthesis helps keep neighbouring toes aligned and reduces secondary rubbing or crowding inside shoes.',
       },
-      {
-        code: 'SR-05',
-        name: 'Cosmetic Ear Prosthesis',
-        shortDesc:
-          'Custom external ear (auricular) restoration shaped to mirror natural anatomy — availability and fitting method are confirmed individually on assessment.',
-        bestFor: 'Congenital or post-injury external ear differences (on assessment)',
-        features: ['Mirrored Contour', 'Ultra-Light', 'Skin-Safe Silicone'],
-        clinicalNote:
-          'Auricular prostheses require specialist colour matching and retention planning (adhesive or implant-supported consultation) confirmed before ordering.',
-      },
-      {
-        code: 'SR-06',
-        name: 'High-Definition Cosmetic Gloves',
-        shortDesc:
-          'Multi-layer tinted silicone protective covers fitted over mechanical or myoelectric prosthetic hands for a lifelike surface finish.',
-        bestFor: 'Covering & protecting existing upper-limb prosthetic hands',
-        features: ['Fine Skin Texture', 'Protective Layer', 'Replaceable Cover'],
-        clinicalNote:
-          'Protects internal hand mechanisms from dust and moisture while matching surrounding skin texture and tone; replaceable when worn.',
-      },
+     
     ],
     faqs: [
       {
@@ -440,7 +479,6 @@ export const SUPPORT_GROUPS = [
   'Back, Spine & Neck Supports',
   'Shoulder, Elbow, Wrist & Hand Supports',
   'Ankle & Foot Supports',
-  'Mobility Aids & Rehabilitation Equipment',
 ]
 
 export const ORTHOPEDIC_SUPPORTS = {
@@ -449,14 +487,14 @@ export const ORTHOPEDIC_SUPPORTS = {
   index: '05',
   shortTitle: 'Supports & Braces',
   title: 'Orthopedic Supports & Braces',
-  dropdownDesc: 'Knee, spine, neck, upper-limb, ankle braces & mobility aids',
-  eyebrow: 'Ready-Made Bracing & Mobility Aids',
+  dropdownDesc: 'Knee, spine, neck, upper-limb & ankle braces',
+  eyebrow: 'Ready-Made Bracing & Supports',
   headline: 'Everyday supports & braces sized around your movement.',
   description:
-    'From elastic knee sleeves, hinged braces, and cervical collars to upper-limb splints, ready-made AFOs, and mobility aids — selected and height-fitted carefully for comfort and safety.',
-  heroImage: productsHeroStudioImg,
+    'From elastic knee sleeves, hinged braces, and cervical collars to upper-limb splints and ready-made AFOs — selected and sized carefully for comfort and safety.',
+  heroImage: orthopedicSupportsHeroImg,
   heroAlt:
-    'Curated prosthetic foot, ankle-foot orthosis, custom insoles, and hinged knee brace arranged on warm stone',
+    'Lumbar support belt, pediatric full-body brace, hinged knee brace, wrist-thumb splint, and silicone finger caps displayed on stone pedestals',
   heroAspect: 'aspect-[4/3]',
   groups: SUPPORT_GROUPS,
   clinicalBanner: {
@@ -501,6 +539,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-01',
       group: 'Knee Supports & Braces',
       name: 'Elastic Knee Cap & Knee Support Sleeve',
+      image: kneeSleeveImg,
       shortDesc:
         'Compressive sleeve providing warmth, mild swelling control, and proprioceptive feedback for everyday aching and early osteoarthritis.',
       bestFor: 'Mild knee aching, early OA & general activity support',
@@ -512,6 +551,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-02',
       group: 'Knee Supports & Braces',
       name: 'Hinged & Functional Knee Brace',
+      image: hingedKneeImg,
       shortDesc:
         'Bilateral side-hinged brace controlling sideways motion while permitting guided flexion and extension during ligament recovery.',
       bestFor: 'Ligament sprains (ACL/MCL/LCL), instability & return to activity',
@@ -523,6 +563,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-03',
       group: 'Knee Supports & Braces',
       name: 'Knee Immobiliser (Knee Immobilizer)',
+      image: kneeImmobiliserImg,
       shortDesc:
         'Full-length rigid splint holding the knee straight in near-extension after acute injury or surgery when joint bending must be restricted.',
       bestFor: 'Acute injury, post-operative protection & prescribed rest',
@@ -534,6 +575,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-04',
       group: 'Knee Supports & Braces',
       name: 'Osteoarthritis (Offloader) Knee Brace',
+      image: oaKneeBraceImg,
       shortDesc:
         'Three-point leverage brace designed to shift load away from the painful medial or lateral compartment in unicompartmental knee arthritis.',
       bestFor: 'Medial or lateral unicompartmental knee osteoarthritis',
@@ -547,6 +589,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-05',
       group: 'Back, Spine & Neck Supports',
       name: 'Lumbar Support Belt / Back Support',
+      image: lumbarBeltImg,
       shortDesc:
         'Elastic compressive belt providing lower-back support and a gentle kinesthetic reminder to avoid painful bending or twisting postures.',
       bestFor: 'Acute lower-back strain & short-term recovery support',
@@ -558,6 +601,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-06',
       group: 'Back, Spine & Neck Supports',
       name: 'Sacro-Lumbar Belt',
+      image: sacroLumbarBeltImg,
       shortDesc:
         'Extended lower-back support covering both lumbar and sacral regions to help stabilise the lower back and pelvic junction.',
       bestFor: 'Sacroiliac joint discomfort, post-partum & post-op support',
@@ -569,6 +613,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-07',
       group: 'Back, Spine & Neck Supports',
       name: 'Soft Cervical Collar',
+      image: softCollarImg,
       shortDesc:
         'Contoured foam collar offering mild warmth, comfort, and a gentle reminder to limit casual neck movements during acute soreness.',
       bestFor: 'Short-term comfort in soft-tissue neck strain & soreness',
@@ -580,6 +625,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-08',
       group: 'Back, Spine & Neck Supports',
       name: 'Rigid & Philadelphia Cervical Collar',
+      image: rigidCollarImg,
       shortDesc:
         'Semi-rigid to rigid contoured collar engineered for substantial restriction of neck flexion, extension, and rotation when advised.',
       bestFor: 'Post-trauma, stable cervical fractures & post-op care (as prescribed)',
@@ -593,6 +639,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-09',
       group: 'Shoulder, Elbow, Wrist & Hand Supports',
       name: 'Elbow Support & Tennis Elbow Strap',
+      image: elbowSupportImg,
       shortDesc:
         'Compressive sleeves for mild elbow aching and targeted forearm counterforce straps that reduce tendon pull in epicondylitis.',
       bestFor: 'Tennis elbow (lateral), golfer’s elbow & mild overuse ache',
@@ -604,6 +651,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-10',
       group: 'Shoulder, Elbow, Wrist & Hand Supports',
       name: 'Wrist Splint & Wrist Support',
+      image: wristSplintImg,
       shortDesc:
         'Supportive splint holding the wrist in a neutral position to ease nerve compression, tendon irritation, and mild wrist sprains.',
       bestFor: 'Carpal tunnel syndrome, wrist sprains & repetitive strain',
@@ -615,6 +663,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-11',
       group: 'Shoulder, Elbow, Wrist & Hand Supports',
       name: 'Thumb Spica & Hand Splint',
+      image: thumbSpicaImg,
       shortDesc:
         'Thumb-stabilising spica splints and resting hand splints designed to rest inflamed tendons, protect joints, and prevent stiffness.',
       bestFor: 'De Quervain’s tenosynovitis, thumb-base OA & hand resting support',
@@ -626,6 +675,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-12',
       group: 'Shoulder, Elbow, Wrist & Hand Supports',
       name: 'Shoulder Immobiliser & Arm Sling',
+      image: armSlingImg,
       shortDesc:
         'Supportive slings and sling-and-swathe immobilisers resting the arm against the torso to protect healing shoulder joints.',
       bestFor: 'Shoulder dislocation, clavicle/humerus injury & post-op rest',
@@ -639,6 +689,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-13',
       group: 'Ankle & Foot Supports',
       name: 'Elastic Ankle Support & Ankle Brace',
+      image: ankleBraceImg,
       shortDesc:
         'Compressive sleeves for mild soreness alongside stirrup or lace-up ankle braces that resist excessive inward rolling.',
       bestFor: 'Ankle sprains, mild pain & return to walking or sport',
@@ -650,6 +701,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-14',
       group: 'Ankle & Foot Supports',
       name: 'Ready-Made AFO (Foot Drop)',
+      image: readyAfoImg,
       shortDesc:
         'Prefabricated ankle-foot orthosis assisting toe clearance during walking in mild, flexible foot drop without fixed deformity.',
       bestFor: 'Mild flexible foot drop & short-term rehab support',
@@ -661,6 +713,7 @@ export const ORTHOPEDIC_SUPPORTS = {
       code: 'OS-15',
       group: 'Ankle & Foot Supports',
       name: 'Insoles & Arch Supports',
+      image: archInsolesImg,
       shortDesc:
         'Ready-made cushioning and arch-support insoles easing general standing fatigue, mild flat feet, and everyday shoe discomfort.',
       bestFor: 'Tired feet, mild flat arches & everyday comfort',
@@ -668,208 +721,14 @@ export const ORTHOPEDIC_SUPPORTS = {
       clinicalNote:
         'Prefabricated insoles suit mild everyday comfort. Persistent heel pain, plantar fasciitis, or high-pressure foot deformities respond better to custom-moulded orthotic insoles.',
     },
-    {
-      code: 'OS-16',
-      group: 'Ankle & Foot Supports',
-      name: 'Diabetic Foot Protection',
-      shortDesc:
-        'Guidance-backed diabetic socks, soft liners, and protective footwear options designed to reduce rubbing on sensitive feet.',
-      bestFor: 'Sensory neuropathy & skin-friction protection (with assessment)',
-      features: ['Seamless Protection', 'Friction Reduction', 'Individually Assessed'],
-      clinicalNote:
-        'When foot sensation is reduced by diabetes, ordinary cushioning alone is insufficient because pressure spots cannot be felt. Custom pressure-relieving footwear should be assessed individually.',
-    },
+    
 
-    // 5. Mobility Aids & Rehabilitation Equipment
-    {
-      code: 'OS-17',
-      group: 'Mobility Aids & Rehabilitation Equipment',
-      name: 'Crutches & Walking Sticks',
-      shortDesc:
-        'Axillary (underarm) and elbow/forearm crutches plus single-point and quad walking sticks for balanced weight-bearing relief.',
-      bestFor: 'Post-injury offloading, balance support & gait rehab',
-      features: ['Height Adjustable', 'Non-Slip Tips', 'Clinic Fitting'],
-      clinicalNote:
-        'Proper height fitting prevents nerve injury: axillary pads should sit 2–3 finger-widths below the armpit with handgrips at the wrist crease and 15°–30° elbow bend, carrying weight through the hands.',
-    },
-    {
-      code: 'OS-18',
-      group: 'Mobility Aids & Rehabilitation Equipment',
-      name: 'Walking Frames & Walkers',
-      shortDesc:
-        'Fixed, folding, and front-wheeled walking frames providing a wide, stable base of support during early mobility recovery.',
-      bestFor: 'Early post-op rehab, balance training & initial prosthetic gait',
-      features: ['Wide Stable Base', 'Folding Options', 'Lightweight Frame'],
-      clinicalNote:
-        'Ideal for indoor mobility and early rehabilitation — including initial walking stages with a new lower-limb prosthesis. Handgrips should align roughly with the wrist crease.',
-    },
-    {
-      code: 'OS-19',
-      group: 'Mobility Aids & Rehabilitation Equipment',
-      name: 'Rollators',
-      shortDesc:
-        'Four-wheeled walkers equipped with hand brakes and a resting seat for outdoor distance walking without lifting the frame.',
-      bestFor: 'Community walking needing balance support & seated rest pauses',
-      features: ['Hand-Brake Control', 'Built-In Seat', 'Smooth Rolling'],
-      clinicalNote:
-        'Best for users who can safely operate hand brakes and maintain posture control. Not suitable where severe instability, tremors, or inability to brake increases fall risk.',
-    },
-    {
-      code: 'OS-20',
-      group: 'Mobility Aids & Rehabilitation Equipment',
-      name: 'Physiotherapy Accessories',
-      shortDesc:
-        'Practical rehabilitation aids including resistance exercise bands, hot/cold therapy packs, cushions, and positioning supports.',
-      bestFor: 'Home exercise programmes & guided recovery support',
-      features: ['Therapy Bands', 'Hot & Cold Packs', 'Positioning Aids'],
-      clinicalNote:
-        'Intended to complement — not replace — a structured strengthening or rehabilitation plan advised by your physiotherapist or doctor.',
-    },
-  ],
-}
-
-export const SURGICAL_GROUPS = [
-  'Available Now',
-  'On Enquiry',
-]
-
-export const SURGICAL_ORTHOPEDIC_PRODUCTS = {
-  id: 'surgical-orthopedic-products',
-  path: '/services/surgical-orthopedic-products',
-  index: '06',
-  shortTitle: 'Surgical & Orthopedic',
-  title: 'Surgical & Orthopedic Products',
-  dropdownDesc: 'Mobility aids, P&O liners, rehab items & surgical enquiries',
-  eyebrow: 'Supplies, Consumables & Post-Op Care',
-  headline: 'Clinical accessories & recovery supplies confirmed honestly.',
-  description:
-    'Everyday prosthetic and orthotic consumables, mobility aids, rehabilitation tools, and enquiry-based surgical or post-operative supplies — with transparent stock confirmation before any order.',
-  heroImage: aboutMainImg,
-  heroAlt:
-    'Indian clinician fitting a below-knee prosthetic limb inside a sunlit modern clinic',
-  heroAspect: 'aspect-[4/3]',
-  groups: SURGICAL_GROUPS,
-  clinicalBanner: {
-    title: 'Transparent supply policy:',
-    copy: 'For items beyond our standard ready-made range (post-surgery, operation theatre, or general consumables), send us the exact item name or prescription on WhatsApp. We confirm availability plainly before taking any order.',
-    links: [],
-  },
-  benefits: [
-    {
-      title: 'P&O Maintenance Essentials',
-      copy: 'Silicone/gel liners, stump socks, suspension sleeves, and replacement straps to maintain daily prosthetic comfort.',
-    },
-    {
-      title: 'Proper Aid Setup',
-      copy: 'Mobility aids and recovery supports are adjusted to measurement and paired with clear care guidance.',
-    },
-    {
-      title: 'No Unverified Promises',
-      copy: 'For surgical or consumable items beyond regular stock, availability is checked directly before confirming any request.',
-    },
-  ],
-  faqs: [
-    {
-      q: 'How do I care for a silicone or gel prosthetic liner?',
-      a: 'Turn it inside out and wash daily with lukewarm water and mild, non-antibacterial soap. Rinse thoroughly and air-dry away from direct heat or sunlight. Stop use and seek review for any redness lasting over 15–20 minutes.',
-    },
-    {
-      q: 'Do you keep all operation theatre and surgical items in stock?',
-      a: 'No — rather than listing unstocked items as guaranteed, we confirm surgical, operation theatre, and general consumable requests item by item on WhatsApp.',
-    },
-    {
-      q: 'What should I share when enquiring about post-surgery supports?',
-      a: 'Share your surgeon’s discharge note, prescription, or exact product specification along with any weight-bearing guidance (NWB/TDWB/WBAT) so we can match the right option.',
-    },
-  ],
-  products: [
-    // Available Now
-    {
-      code: 'SO-01',
-      group: 'Available Now',
-      name: 'Orthopedic Supports & Braces',
-      shortDesc:
-        'Ready-made knee supports and braces, lumbar and sacro-lumbar belts, cervical collars, elbow/wrist/thumb/hand splints, and ankle braces — sized to measurement.',
-      bestFor: 'Joint pain, strain recovery & everyday bracing support',
-      features: ['Sized to Measure', 'Multi-Joint Range', 'Clinic Guidance'],
-      clinicalNote:
-        'Correct sizing matters for both comfort and safety. Browse the full item list under our Supports & Braces tab, or share your doctor’s advice on WhatsApp.',
-    },
-    {
-      code: 'SO-02',
-      group: 'Available Now',
-      name: 'Mobility Aids',
-      shortDesc:
-        'Axillary and elbow crutches, walking sticks, fixed and folding walking frames, wheeled walkers, and rollators fitted to your height.',
-      bestFor: 'Post-injury offloading, balance support & prosthetic gait training',
-      features: ['Proper Height Setup', 'Crutches & Walkers', 'Safety Checked'],
-      clinicalNote:
-        'Height adjustment prevents shoulder/wrist overload and nerve irritation (e.g., axillary pads 2–3 finger-widths below the armpit, grips at wrist level, 15°–30° elbow bend).',
-    },
-    {
-      code: 'SO-03',
-      group: 'Available Now',
-      name: 'Rehabilitation & Physiotherapy Items',
-      shortDesc:
-        'Exercise resistance bands, hot and cold therapy packs, support cushions, and positioning aids used alongside recovery programmes.',
-      bestFor: 'Post-surgical recovery, strengthening & prosthetic gait training',
-      features: ['Resistance Bands', 'Hot & Cold Packs', 'Positioning Aids'],
-      clinicalNote:
-        'Intended to complement a structured rehabilitation or physiotherapy programme guided by your treating clinician or physiotherapist.',
-    },
-    {
-      code: 'SO-04',
-      group: 'Available Now',
-      name: 'Prosthetic & Orthotic Accessories',
-      shortDesc:
-        'Everyday consumables for existing limb and brace users including silicone/gel liners, prosthetic stump socks, suspension sleeves, straps, and pads.',
-      bestFor: 'Ongoing fit maintenance, hygiene & daily comfort for P&O users',
-      features: ['Liners & Stump Socks', 'Replacement Straps', 'Fit Maintenance'],
-      clinicalNote:
-        'Wash silicone/gel liners daily with mild non-antibacterial soap and air-dry away from heat. Sock ply (1/3/5-ply) adjusts daily residual limb volume; stop use and seek review for any redness lasting beyond 15–20 minutes.',
-    },
-
-    // On Enquiry / Beyond Standard Range
-    {
-      code: 'SO-05',
-      group: 'On Enquiry',
-      name: 'Post-Surgery Support Products',
-      shortDesc:
-        'Recovery supports commonly advised after orthopedic surgery — including rigid immobilisers, arm slings, offloading footwear, and mobility aids.',
-      bestFor: 'Post-operative protection & surgeon-guided offloading recovery',
-      features: ['Surgeon-Guided Fit', 'Offloading Footwear', 'Immobilisers & Slings'],
-      clinicalNote:
-        'Always confirm weight-bearing limits (NWB/TDWB/WBAT) and exact wear duration with your operating surgeon. Share your discharge note or prescription so we can match the right item.',
-    },
-    {
-      code: 'SO-06',
-      group: 'On Enquiry',
-      name: 'Operation Theatre & Surgical Items',
-      shortDesc:
-        'Specific operation theatre and surgical supply requests are checked individually on direct enquiry rather than listed as guaranteed stock.',
-      bestFor: 'Hospitals, clinics & specific surgical supply enquiries',
-      features: ['Confirmed on Enquiry', 'Transparent Stock', 'Direct Support'],
-      clinicalNote:
-        'Our surgical supply availability is confirmed item by item. Send the exact product name or specification on WhatsApp — we will tell you clearly whether we can supply it.',
-    },
-    {
-      code: 'SO-07',
-      group: 'On Enquiry',
-      name: 'Patient Care & Consumables',
-      shortDesc:
-        'General patient-care and medical consumable items sourced or confirmed on request before any order is accepted.',
-      bestFor: 'Home-care patients, caregivers & clinic consumable requests',
-      features: ['Verified Before Order', 'Caregiver Friendly', 'Direct Enquiry'],
-      clinicalNote:
-        'We confirm item suitability, specifications, and actual availability directly before accepting any request for general consumables or patient-care supplies.',
-    },
   ],
 }
 
 export const PRODUCT_CATEGORIES = [
   ...SERVICES,
   ORTHOPEDIC_SUPPORTS,
-  SURGICAL_ORTHOPEDIC_PRODUCTS,
 ]
 
 export const ALL_SERVICES = PRODUCT_CATEGORIES

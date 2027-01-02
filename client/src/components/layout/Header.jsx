@@ -37,15 +37,6 @@ function ServiceIcon({ id }) {
       </svg>
     )
   }
-  if (id === 'surgical-orthopedic-products') {
-    return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="4" y="7" width="16" height="12" rx="2" />
-        <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-        <path d="M12 10.5v5M9.5 13h5" />
-      </svg>
-    )
-  }
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 3h6l-1 6a2 2 0 0 1-2 1.7h0A2 2 0 0 1 10 9Z" />
@@ -61,8 +52,7 @@ const SERVICE_DESC_FALLBACK = {
   orthotics: 'AFO, KAFO, knee, spinal & upper-limb braces',
   'foot-care': 'Diabetic offloading & custom-moulded insoles',
   'silicone-restoration': 'Lifelike fingers, hands, toes & partial feet',
-  'orthopedic-supports': 'Knee, spine, neck, limb braces & mobility aids',
-  'surgical-orthopedic-products': 'Liners, stump socks, rehab & surgical enquiries',
+  'orthopedic-supports': 'Knee, spine, neck, upper-limb & ankle braces',
 }
 
 export default function Header({ scrolled, pathname = '/', onNavClick }) {
